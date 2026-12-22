@@ -159,6 +159,10 @@ footer-hover-col: "#A5F3FC"
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
 mobile-theme-col: "#05070D"
 
+# Bump this whenever site-css/site-js files change, so returning visitors
+# do not keep a stale cached copy (appended as ?v=... in head/footer-scripts)
+assets-version: "2026-12-22-theme-toggle"
+
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
   - "/assets/css/dark-tech.css"
