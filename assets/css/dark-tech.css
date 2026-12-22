@@ -266,3 +266,18 @@ footer .footer-links .fa-inverse { color: #05070d; }
   .post-preview, .tech-intro .tech-btn { transition: none; }
   .tech-intro .prompt .cursor { animation: none; }
 }
+
+/* --- Language switcher --- */
+.navbar-custom .navbar-nav .nav-link.lang-switch {
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  margin: 0.55rem 0 0.55rem 0.6rem;
+  color: #a5f3fc;
+  line-height: 1.4;
+}
+.navbar-custom .navbar-nav .nav-link.lang-switch:hover {
+  background: rgba(34, 211, 238, 0.14);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+  color: #ffffff;
+}

@@ -1,3 +1,4 @@
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
 <footer>
   <div class="container-md beautiful-jekyll-footer">
     <div class="row">
@@ -33,12 +34,12 @@
 
       {% if site.edit_page_button and site.github.repository_url %}
         &nbsp;&bull;&nbsp;
-        <a title="Edit this page on GitHub" href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}/{{ page.path }}" class="text_muted">Edit page</a>
+        <a title="{{ t.edit_page_title }}" href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}/{{ page.path }}" class="text_muted">{{ t.edit_page }}</a>
        {% endif%}
 
       </p>
       {% unless site.remove-ads %}<p class="theme-by text-muted">
-        Powered by
+        {{ t.powered_by }}
         <a href="https://beautifuljekyll.com">Beautiful Jekyll</a>
       </p>{% endunless %}
       </div>

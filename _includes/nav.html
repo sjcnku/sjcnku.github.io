@@ -1,9 +1,10 @@
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
 <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}">
 
   {%- if site.title-img -%}
-    <a class="navbar-brand navbar-brand-logo" href="{{ '/' | absolute_url }}"><img alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url}}"/></a>
+    <a class="navbar-brand navbar-brand-logo" href="{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"><img alt="{{ site.title }} Logo" src="{{ site.title-img | relative_url}}"/></a>
   {%- elsif site.title -%}
-    <a class="navbar-brand" href="{{ '/' | absolute_url }}">{{ site.title }}</a>
+    <a class="navbar-brand" href="{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{{ site.title }}</a>
   {%- endif -%}
 
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,26 +16,34 @@
       {%- for link in site.navbar-links -%}
         {%- if link[1].first %}
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ link[0] }}</a>
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{% if link[0] == "About Me" %}{{ t.about_me }}{% elsif link[0] == "Resources" %}{{ t.resources }}{% else %}{{ link[0] }}{% endif %}</a>
             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
               {%- for childlink in link[1] -%}
                 {%- for linkparts in childlink %}
-                  <a class="dropdown-item" href="{{ linkparts[1] | relative_url }}">{{ linkparts[0] }}</a>
+                  <a class="dropdown-item" href="{{ linkparts[1] | relative_url }}">{% if linkparts[0] == "Learn markdown" %}{{ t.learn_markdown }}{% else %}{{ linkparts[0] }}{% endif %}</a>
                 {%- endfor -%}
               {%- endfor %}
             </div>
           </li>
         {% else %}
           <li class="nav-item">
-            <a class="nav-link" href="{{ link[1] | relative_url }}">{{ link[0] }}</a>
+            <a class="nav-link" href="{% if lang == 'zh' and link[1] == 'aboutme' %}{{ 'zh/aboutme' | relative_url }}{% else %}{{ link[1] | relative_url }}{% endif %}">{% if link[0] == "About Me" %}{{ t.about_me }}{% elsif link[0] == "Resources" %}{{ t.resources }}{% else %}{{ link[0] }}{% endif %}</a>
           </li>
         {%- endif -%}
       {%- endfor -%}
+      {% if lang == 'zh' %}
+        {% assign switch_url = page.translation_url | default: page.url | remove_first: '/zh' %}
+        {% if switch_url == '' %}{% assign switch_url = '/' %}{% endif %}
+        <li class="nav-item"><a class="nav-link lang-switch" href="{{ switch_url | relative_url }}" hreflang="en" title="English">EN</a></li>
+      {% else %}
+        {% assign switch_url = page.translation_url | default: page.url | prepend: '/zh' %}
+        <li class="nav-item"><a class="nav-link lang-switch" href="{{ switch_url | relative_url }}" hreflang="zh-CN" title="简体中文">中文</a></li>
+      {% endif %}
       {% if site.post_search %}
         <li class="nav-item">
-          <a class="nav-link" id="nav-search-link" href="#" title="Search">
+          <a class="nav-link" id="nav-search-link" href="#" title="{{ t.search }}">
             <span id="nav-search-icon" class="fa fa-search"></span>
-            <span id="nav-search-text">Search</span>
+            <span id="nav-search-text">{{ t.search }}</span>
           </a>
         </li>
       {%- endif -%}
@@ -50,7 +59,7 @@
   {% if site.avatar and page.show-avatar != false %}
     <div class="avatar-container">
       <div class="avatar-img-border">
-        <a href="{{ '/' | absolute_url }}">
+        <a href="{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
           <img alt="Navigation bar avatar" class="avatar-img" src="{{ site.avatar | relative_url }}" />
         </a>
       </div>

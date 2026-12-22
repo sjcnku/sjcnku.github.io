@@ -1,0 +1,30 @@
+---
+layout: null
+---
+{% assign lang_posts = site.posts | where: "lang", "zh" %}
+{% assign lang_pages = site.html_pages | where: "lang", "zh" %}
+[
+{% assign first = true %}
+{% for post in lang_posts %}
+  {% unless first %},{% endunless %}{% assign first = false %}
+  {
+    "title": {{ post.title | strip_html | jsonify }},
+    "desc": {{ post.title | strip_html | jsonify }},
+    "category": {{ post.tags | join: ', ' | jsonify }},
+    "url": {{ post.url | prepend: site.baseurl | jsonify }},
+    "date": {{ post.date | date: "%Y-%m-%d" | jsonify }}
+  }
+{% endfor %}
+{% for page in lang_pages %}
+  {% if page.title and page.title != "{title}" %}
+  {% unless first %},{% endunless %}{% assign first = false %}
+  {
+    "title": {{ page.title | strip_html | jsonify }},
+    "desc": {{ page.title | strip_html | jsonify }},
+    "category": "page",
+    "url": {{ page.url | prepend: site.baseurl | jsonify }},
+    "date": ""
+  }
+  {% endif %}
+{% endfor %}
+]

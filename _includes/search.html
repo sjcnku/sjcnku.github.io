@@ -1,9 +1,11 @@
 {% if site.post_search %}
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
+
 
 <div id="beautifuljekyll-search-overlay">
 
-  <div id="nav-search-exit" title="Exit search">✕</div>
-  <input type="text" id="nav-search-input" placeholder="Search">
+  <div id="nav-search-exit" title="{{ t.exit_search }}">✕</div>
+  <input type="text" id="nav-search-input" placeholder="{{ t.search }}">
   <ul id="search-results-container"></ul>
   
   <script src="https://unpkg.com/simple-jekyll-search@latest/dest/simple-jekyll-search.min.js"></script>
@@ -11,7 +13,7 @@
     SimpleJekyllSearch({
       searchInput: document.getElementById('nav-search-input'),
       resultsContainer: document.getElementById('search-results-container'),
-      json: '{{ site.baseurl }}/assets/data/searchcorpus.json' 
+      json: '{{ site.baseurl }}/assets/data/searchcorpus{% if lang == 'zh' %}-zh{% endif %}.json' 
     });
   </script>
 </div>

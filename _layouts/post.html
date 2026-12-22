@@ -2,6 +2,7 @@
 layout: base
 ---
 
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
 {% include header.html type="post" %}
 
 <main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
@@ -45,9 +46,9 @@ layout: base
 
       {% if page.tags.size > 0 %}
         <div class="blog-tags">
-          <span>Tags:</span>
+          <span>{{ t.tags }}</span>
           {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
+            <a href="{% if lang == 'zh' %}{{ '/zh/tags' | relative_url }}{% else %}{{ '/tags' | relative_url }}{% endif %}#{{- tag -}}">{{- tag -}}</a>
           {% endfor %}
         </div>
       {% endif %}
@@ -64,20 +65,30 @@ layout: base
         {% include social-share.html %}
       {% endif %}
 
+      {% assign same_lang_posts = site.posts | where: "lang", lang %}
+      {% assign current_index = -1 %}
+      {% for p in same_lang_posts %}{% if p.url == page.url %}{% assign current_index = forloop.index0 %}{% endif %}{% endfor %}
+      {% assign older_post = nil %}{% assign newer_post = nil %}
+      {% for p in same_lang_posts %}
+        {% assign older_index = current_index | plus: 1 %}
+        {% assign newer_index = current_index | minus: 1 %}
+        {% if forloop.index0 == older_index %}{% assign older_post = p %}{% endif %}
+        {% if forloop.index0 == newer_index %}{% assign newer_post = p %}{% endif %}
+      {% endfor %}
       <ul class="pagination blog-pager">
-        {% if page.previous.url %}
+        {% if older_post %}
         <li class="page-item previous">
-          <a class="page-link" href="{{ page.previous.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title | strip_html | xml_escape}}">
-            <i class="fas fa-arrow-left" alt="Previous Post"></i>
-            <span class="d-none d-sm-inline-block">Previous Post</span>
+          <a class="page-link" href="{{ older_post.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{ older_post.title | strip_html | xml_escape }}">
+            <i class="fas fa-arrow-left" alt="{{ t.previous_post }}"></i>
+            <span class="d-none d-sm-inline-block">{{ t.previous_post }}</span>
           </a>
         </li>
         {% endif %}
-        {% if page.next.url %}
+        {% if newer_post %}
         <li class="page-item next">
-          <a class="page-link" href="{{ page.next.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title | strip_html | xml_escape}}">
-            <span class="d-none d-sm-inline-block">Next Post</span>
-            <i class="fas fa-arrow-right" alt="Next Post"></i>
+          <a class="page-link" href="{{ newer_post.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{ newer_post.title | strip_html | xml_escape }}">
+            <span class="d-none d-sm-inline-block">{{ t.next_post }}</span>
+            <i class="fas fa-arrow-right" alt="{{ t.next_post }}"></i>
           </a>
         </li>
         {% endif %}
