@@ -7,6 +7,24 @@
     <a class="navbar-brand" href="{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{{ site.title }}</a>
   {%- endif -%}
 
+  {% comment %} Day/night + language switches: kept outside the collapsible menu so they stay visible on mobile too. {% endcomment %}
+  <div class="site-controls">
+    <button type="button" class="site-control theme-toggle" id="theme-toggle" aria-pressed="false"
+            aria-label="{{ t.switch_to_light }}" title="{{ t.switch_to_light }}"
+            data-label-light="{{ t.switch_to_light }}" data-label-dark="{{ t.switch_to_dark }}">
+      <span class="fas fa-sun theme-icon-sun" aria-hidden="true"></span>
+      <span class="fas fa-moon theme-icon-moon" aria-hidden="true"></span>
+    </button>
+    {% if lang == 'zh' %}
+      {% assign switch_url = page.translation_url | default: page.url | remove_first: '/zh' %}
+      {% if switch_url == '' %}{% assign switch_url = '/' %}{% endif %}
+      <a class="site-control lang-switch" href="{{ switch_url | relative_url }}" hreflang="en" title="English" aria-label="{{ t.switch_language }}">EN</a>
+    {% else %}
+      {% assign switch_url = page.translation_url | default: page.url | prepend: '/zh' %}
+      <a class="site-control lang-switch" href="{{ switch_url | relative_url }}" hreflang="zh-CN" title="简体中文" aria-label="{{ t.switch_language }}">中文</a>
+    {% endif %}
+  </div>
+
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
@@ -31,14 +49,6 @@
           </li>
         {%- endif -%}
       {%- endfor -%}
-      {% if lang == 'zh' %}
-        {% assign switch_url = page.translation_url | default: page.url | remove_first: '/zh' %}
-        {% if switch_url == '' %}{% assign switch_url = '/' %}{% endif %}
-        <li class="nav-item"><a class="nav-link lang-switch" href="{{ switch_url | relative_url }}" hreflang="en" title="English">EN</a></li>
-      {% else %}
-        {% assign switch_url = page.translation_url | default: page.url | prepend: '/zh' %}
-        <li class="nav-item"><a class="nav-link lang-switch" href="{{ switch_url | relative_url }}" hreflang="zh-CN" title="简体中文">中文</a></li>
-      {% endif %}
       {% if site.post_search %}
         <li class="nav-item">
           <a class="nav-link" id="nav-search-link" href="#" title="{{ t.search }}">

@@ -18,6 +18,9 @@ en:
   edit_page: "Edit page"
   edit_page_title: "Edit this page on GitHub"
   powered_by: "Powered by"
+  switch_to_light: "Switch to light mode"
+  switch_to_dark: "Switch to dark mode"
+  switch_language: "Switch to Chinese"
 zh:
   about_me: "关于我"
   resources: "资源"
@@ -36,3 +39,6 @@ zh:
   edit_page: "编辑此页"
   edit_page_title: "在 GitHub 上编辑此页"
   powered_by: "由"
+  switch_to_light: "切换到日间模式"
+  switch_to_dark: "切换到夜间模式"
+  switch_language: "Switch to English"
