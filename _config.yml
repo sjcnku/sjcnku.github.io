@@ -135,19 +135,19 @@ navbar-var-length: false
 ######################################
 
 # Personalize the colours in your website. Colour values can be any valid CSS colour
-# Gradient Rainbow Theme - Modern & Vibrant
+# Dark Tech Theme
 
-page-col: "#F8F9FF"
-text-col: "#2D3142"
-link-col: "#3B82F6"
-hover-col: "#2563EB"
-navbar-col: "#FFFFFF"
-navbar-text-col: "#1F2937"
-navbar-border-col: "#E2E8F0"
-footer-col: "#111827"
+page-col: "#05070D"
+text-col: "#E6EDF3"
+link-col: "#22D3EE"
+hover-col: "#67E8F9"
+navbar-col: "#0A0F1E"
+navbar-text-col: "#E6EDF3"
+navbar-border-col: "#1E293B"
+footer-col: "#03050A"
 footer-text-col: "#D1D5DB"
-footer-link-col: "#60A5FA"
-footer-hover-col: "#93C5FD"
+footer-link-col: "#22D3EE"
+footer-hover-col: "#A5F3FC"
 
 # Alternatively, the navbar, footer, and page background can be set to an image
 # instead of colour
@@ -157,11 +157,11 @@ footer-hover-col: "#93C5FD"
 #page-img: "/assets/img/bgimage.png"
 
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-#mobile-theme-col: "#0085A1"
+mobile-theme-col: "#05070D"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
-#site-css:
-#  - "/assets/css/gradient-theme.css"
+site-css:
+  - "/assets/css/dark-tech.css"
 
 # If you have common JavaScript files that should be included in every page, list them here
 #site-js:
