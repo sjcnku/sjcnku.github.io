@@ -1,0 +1,23 @@
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
+{% comment %} Ctrl/⌘+K command palette. Logic lives in assets/js/playground.js;
+     posts/pages are loaded lazily from the existing search corpus. {% endcomment %}
+<div class="command-palette" id="command-palette" hidden
+     data-lang="{{ lang }}"
+     data-corpus="{{ site.baseurl }}/assets/data/searchcorpus{% if lang == 'zh' %}-zh{% endif %}.json"
+     data-home="{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"
+     data-about="{% if lang == 'zh' %}{{ '/zh/aboutme' | relative_url }}{% else %}{{ '/aboutme' | relative_url }}{% endif %}"
+     data-tags="{% if lang == 'zh' %}{{ '/zh/tags' | relative_url }}{% else %}{{ '/tags' | relative_url }}{% endif %}"
+     data-no-results="{{ t.palette_no_results }}">
+  <div class="command-backdrop" data-command-close></div>
+  <div class="command-panel" role="dialog" aria-modal="true" aria-label="{{ t.command_palette }}">
+    <div class="command-input-row">
+      <span class="fas fa-terminal command-icon" aria-hidden="true"></span>
+      <input class="command-input" id="command-input" type="text"
+             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             placeholder="{{ t.palette_placeholder }}" aria-label="{{ t.command_palette }}">
+      <kbd class="command-kbd">esc</kbd>
+    </div>
+    <ul class="command-results" id="command-results" role="listbox"></ul>
+    <div class="command-footer">{{ t.palette_hint }}</div>
+  </div>
+</div>

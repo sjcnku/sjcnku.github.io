@@ -21,6 +21,10 @@ en:
   switch_to_light: "Switch to light mode"
   switch_to_dark: "Switch to dark mode"
   switch_language: "Switch to Chinese"
+  command_palette: "Command palette"
+  palette_placeholder: "Search posts, or type a command…"
+  palette_no_results: "No matches. Try another keyword."
+  palette_hint: "↑↓ select · Enter open · Esc close"
 zh:
   about_me: "关于我"
   resources: "资源"
@@ -42,3 +46,7 @@ zh:
   switch_to_light: "切换到日间模式"
   switch_to_dark: "切换到夜间模式"
   switch_language: "Switch to English"
+  command_palette: "命令面板"
+  palette_placeholder: "搜索文章，或输入命令…"
+  palette_no_results: "没有匹配的结果，换个关键词试试。"
+  palette_hint: "↑↓ 选择 · Enter 打开 · Esc 关闭"

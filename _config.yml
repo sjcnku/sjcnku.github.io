@@ -161,7 +161,7 @@ mobile-theme-col: "#05070D"
 
 # Bump this whenever site-css/site-js files change, so returning visitors
 # do not keep a stale cached copy (appended as ?v=... in head/footer-scripts)
-assets-version: "2026-12-22-theme-toggle"
+assets-version: "2026-12-23-playground"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
@@ -170,6 +170,7 @@ site-css:
 # If you have common JavaScript files that should be included in every page, list them here
 site-js:
   - "/assets/js/theme-toggle.js"
+  - "/assets/js/playground.js"
 
 #################################
 # --- Web Analytics Section --- #

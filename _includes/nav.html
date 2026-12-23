@@ -9,6 +9,8 @@
 
   {% comment %} Day/night + language switches: kept outside the collapsible menu so they stay visible on mobile too. {% endcomment %}
   <div class="site-controls">
+    <button type="button" class="site-control command-open" id="command-open"
+            aria-label="{{ t.command_palette }} (Ctrl/⌘+K)" title="{{ t.command_palette }} (Ctrl/⌘+K)">⌘K</button>
     <button type="button" class="site-control theme-toggle" id="theme-toggle" aria-pressed="false"
             aria-label="{{ t.switch_to_light }}" title="{{ t.switch_to_light }}"
             data-label-light="{{ t.switch_to_light }}" data-label-dark="{{ t.switch_to_dark }}">
@@ -79,3 +81,5 @@
 </nav>
 
 {% include search.html %}
+
+{% include command-palette.html %}
