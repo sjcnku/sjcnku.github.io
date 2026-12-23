@@ -157,11 +157,11 @@ footer-hover-col: "#A5F3FC"
 #page-img: "/assets/img/bgimage.png"
 
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-mobile-theme-col: "#05070D"
+mobile-theme-col: "#F4F7FB"
 
 # Bump this whenever site-css/site-js files change, so returning visitors
 # do not keep a stale cached copy (appended as ?v=... in head/footer-scripts)
-assets-version: "2026-12-23-playground"
+assets-version: "2026-12-23-reading-light"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
@@ -171,6 +171,7 @@ site-css:
 site-js:
   - "/assets/js/theme-toggle.js"
   - "/assets/js/playground.js"
+  - "/assets/js/reading.js"
 
 #################################
 # --- Web Analytics Section --- #

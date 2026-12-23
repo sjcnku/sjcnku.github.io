@@ -62,14 +62,14 @@
   <meta name="theme-color" id="theme-color-meta" content="{{ site.mobile-theme-col }}">
   {% endif %}
 
-  {% comment %} Apply the saved day/night theme before any CSS loads, so there is no flash of the wrong theme. Dark is the default. {% endcomment %}
+  {% comment %} Apply the saved day/night theme before any CSS loads, so there is no flash of the wrong theme. Light (day) is the default; a saved choice wins. {% endcomment %}
   <script>
     (function () {
-      var theme = 'dark';
+      var theme = 'light';
       try {
         var saved = window.localStorage.getItem('jachin-theme');
         if (saved === 'light' || saved === 'dark') theme = saved;
-      } catch (e) { /* storage unavailable: keep the dark default */ }
+      } catch (e) { /* storage unavailable: keep the light default */ }
       document.documentElement.setAttribute('data-theme', theme);
       var meta = document.getElementById('theme-color-meta');
       if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7fb' : '#05070d');

@@ -1,7 +1,7 @@
 /* Day/night theme toggle.
    The initial theme is applied by the inline script in _includes/head.html
    (before CSS loads, so there is no flash); this file wires up the button,
-   persists the choice, and keeps open tabs in sync. Dark is the default. */
+   persists the choice, and keeps open tabs in sync. Light is the default. */
 (function () {
   'use strict';
 

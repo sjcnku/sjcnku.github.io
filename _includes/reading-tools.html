@@ -1,0 +1,78 @@
+{% assign lang = page.lang | default: 'en' %}
+{% comment %} Reading experience pack: TOC, progress ring, font size,
+   focus mode, code copy, image lightbox, finish confetti, related posts.
+   Logic lives in assets/js/reading.js. {% endcomment %}
+<div class="reading-tools" id="reading-tools" data-lang="{{ lang }}">
+  <div class="reading-toolbar" role="toolbar"
+       aria-label="{% if lang == 'zh' %}阅读工具{% else %}Reading tools{% endif %}">
+    <button type="button" data-reading="toc" aria-expanded="false"
+            title="{% if lang == 'zh' %}目录{% else %}Contents{% endif %}">
+      <span class="fas fa-list-ul" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-reading="smaller"
+            title="{% if lang == 'zh' %}减小字号{% else %}Smaller text{% endif %}">A-</button>
+    <button type="button" data-reading="bigger"
+            title="{% if lang == 'zh' %}增大字号{% else %}Bigger text{% endif %}">A+</button>
+    <button type="button" data-reading="focus" aria-pressed="false"
+            title="{% if lang == 'zh' %}专注模式{% else %}Focus mode{% endif %}">
+      <span class="fas fa-expand" aria-hidden="true"></span>
+    </button>
+    <button type="button" data-reading="top" class="reading-top"
+            title="{% if lang == 'zh' %}回到顶部{% else %}Back to top{% endif %}">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="ring-track" cx="18" cy="18" r="15.5"></circle>
+        <circle class="ring-bar" cx="18" cy="18" r="15.5"></circle>
+      </svg>
+      <span class="fas fa-arrow-up" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav class="reading-toc" data-reading-toc hidden
+       aria-label="{% if lang == 'zh' %}文章目录{% else %}Table of contents{% endif %}">
+    <div class="reading-toc-title">{% if lang == 'zh' %}目录{% else %}Contents{% endif %}</div>
+    <div data-reading-toc-list></div>
+  </nav>
+
+  <div class="reading-lightbox" data-reading-lightbox hidden role="dialog" aria-modal="true"
+       aria-label="{% if lang == 'zh' %}图片预览{% else %}Image preview{% endif %}">
+    <img alt="">
+    <div class="reading-lightbox-caption"></div>
+  </div>
+
+  <div class="reading-toast" data-reading-toast role="status"></div>
+</div>
+
+{% assign same_lang_posts = site.posts | where: "lang", lang %}
+{% assign shown_urls = page.url %}
+{% assign related_count = 0 %}
+<section class="related-posts">
+  <h3>{% if lang == 'zh' %}继续阅读{% else %}Keep reading{% endif %}</h3>
+  <div class="related-grid">
+    {% comment %} Pass 1: posts sharing a tag. Pass 2: newest others. {% endcomment %}
+    {% for pass in (1..2) %}
+      {% for p in same_lang_posts %}
+        {% if related_count < 3 and p.url != page.url %}
+          {% assign shares_tag = false %}
+          {% for tag in p.tags %}
+            {% if page.tags contains tag %}{% assign shares_tag = true %}{% endif %}
+          {% endfor %}
+          {% assign already_shown = false %}
+          {% if shown_urls contains p.url %}{% assign already_shown = true %}{% endif %}
+          {% assign take = false %}
+          {% if pass == 2 %}{% assign take = true %}{% endif %}
+          {% if pass == 1 and shares_tag %}{% assign take = true %}{% endif %}
+          {% if already_shown == false and take %}
+              <a class="related-card" href="{{ p.url | relative_url }}">
+                <span class="related-date">{{ p.date | date: "%Y-%m-%d" }}</span>
+                <span class="related-title">{{ p.title }}</span>
+                {% if p.subtitle %}<span class="related-subtitle">{{ p.subtitle }}</span>{% endif %}
+              </a>
+              {% assign shown_urls = shown_urls | append: "|" | append: p.url %}
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
