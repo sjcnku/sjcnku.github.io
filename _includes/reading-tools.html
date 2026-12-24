@@ -45,9 +45,7 @@
 {% assign same_lang_posts = site.posts | where: "lang", lang %}
 {% assign shown_urls = page.url %}
 {% assign related_count = 0 %}
-<section class="related-posts">
-  <h3>{% if lang == 'zh' %}继续阅读{% else %}Keep reading{% endif %}</h3>
-  <div class="related-grid">
+{% capture related_cards %}
     {% comment %} Pass 1: posts sharing a tag. Pass 2: newest others. {% endcomment %}
     {% for pass in (1..2) %}
       {% for p in same_lang_posts %}
@@ -73,5 +71,12 @@
         {% endif %}
       {% endfor %}
     {% endfor %}
+{% endcapture %}
+{% if related_count > 0 %}
+<section class="related-posts">
+  <h3>{% if lang == 'zh' %}继续阅读{% else %}Keep reading{% endif %}</h3>
+  <div class="related-grid">
+    {{ related_cards }}
   </div>
 </section>
+{% endif %}

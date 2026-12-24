@@ -542,9 +542,9 @@
                     : 'A few commands are undocumented. Happy hunting.', 'terminal-dim');
           break;
         case 'whoami':
-          line('Jachin Shan — ' + (isZh
-            ? '探索代码、想法，以及介于两者之间的一切。'
-            : 'exploring code, ideas, and everything in between.'));
+          line(isZh
+            ? '一个收集微光的人——探索代码、想法，以及介于两者之间的一切。'
+            : 'Someone gathering the afterglow — exploring code, ideas, and everything in between.');
           break;
         case 'about': case '关于':
           linkLine(isZh ? '关于我的故事在这里：' : 'My story lives here: ',
@@ -561,8 +561,8 @@
         case 'theme': case '主题':
           toggleTheme();
           line(isLight()
-            ? (isZh ? 'theme = "day"  // 花瓣模式' : 'theme = "day"  // petal mode')
-            : (isZh ? 'theme = "night"  // 星尘模式' : 'theme = "night"  // stardust mode'));
+            ? (isZh ? 'theme = "day"  // 日间模式' : 'theme = "day"  // day mode')
+            : (isZh ? 'theme = "night"  // 夜间模式' : 'theme = "night"  // night mode'));
           burst(window.innerWidth / 2, window.innerHeight / 3);
           break;
         case 'lang': case 'language': case '语言':

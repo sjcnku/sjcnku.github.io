@@ -10,7 +10,7 @@
 ############################
 
 # Name of website
-title: Jachin's Personal Page
+title: 微光 · AFTERGLOW
 
 # Your name to show in the footer
 author: Jachin Shan
@@ -86,7 +86,7 @@ social-network-links:
 
 # If you want your website to generate an RSS feed, provide a description
 # The URL for the feed will be https://<your_website>/feed.xml
-rss-description: This website is a virtual proof that I'm awesome
+rss-description: 微光 · AFTERGLOW — code, ideas, and fragments of everyday life, gathered slowly.
 
 ###########################
 # --- General options --- #
@@ -161,7 +161,7 @@ mobile-theme-col: "#F4F7FB"
 
 # Bump this whenever site-css/site-js files change, so returning visitors
 # do not keep a stale cached copy (appended as ?v=... in head/footer-scripts)
-assets-version: "2026-12-23-reading-light"
+assets-version: "2026-12-24-afterglow"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
