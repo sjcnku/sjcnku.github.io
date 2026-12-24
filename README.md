@@ -6,8 +6,8 @@
 **微光**是一个双语个人站，收集代码、想法与日常的碎片。
 **Afterglow** is a bilingual personal site — a small collection of code, ideas, and everyday fragments.
 
-- 中文：<https://sjcnku.github.io/zh/>
-- English: <https://sjcnku.github.io/>
+- 中文：<https://sjcnku.github.io/>
+- English: <https://sjcnku.github.io/en/>
 
 ## 站点功能 / Features
 

@@ -4,7 +4,7 @@
 <div class="command-palette" id="command-palette" hidden
      data-lang="{{ lang }}"
      data-corpus="{{ site.baseurl }}/assets/data/searchcorpus{% if lang == 'zh' %}-zh{% endif %}.json"
-     data-home="{% if lang == 'zh' %}{{ '/zh/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"
+     data-home="{% if lang == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}"
      data-about="{% if lang == 'zh' %}{{ '/zh/aboutme' | relative_url }}{% else %}{{ '/aboutme' | relative_url }}{% endif %}"
      data-tags="{% if lang == 'zh' %}{{ '/zh/tags' | relative_url }}{% else %}{{ '/tags' | relative_url }}{% endif %}"
      data-no-results="{{ t.palette_no_results }}">

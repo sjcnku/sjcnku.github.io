@@ -286,7 +286,7 @@
   /* ---------- Shared actions ---------- */
   function langSwitchHref() {
     var link = document.querySelector('.lang-switch');
-    return link ? link.getAttribute('href') : (isZh ? '/' : '/zh/');
+    return link ? link.getAttribute('href') : (isZh ? '/en/' : '/');
   }
   function toggleTheme() {
     var btn = document.getElementById('theme-toggle');
@@ -588,7 +588,7 @@
           output.innerHTML = '';
           break;
         case 'home': case '首页':
-          window.location.href = prefix + '/';
+          window.location.href = isZh ? '/' : '/en/';
           break;
         case 'tags': case '标签':
           window.location.href = prefix + '/tags';
