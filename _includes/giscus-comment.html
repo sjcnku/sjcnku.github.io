@@ -1,16 +1,47 @@
 {% if site.giscus.repository and site.giscus.hostname %}
+{% assign lang = page.lang | default: 'en' %}
+<div class="giscus-container">
+  <div class="giscus"></div>
+</div>
+<script>
+(function () {
+  // Load giscus with the site's current day/night theme and page language,
+  // then keep it in sync when the visitor toggles the theme.
+  function giscusTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+  var script = document.createElement('script');
+  script.src = 'https://{{ site.giscus.hostname }}/client.js';
+  script.setAttribute('data-repo', '{{ site.giscus.repository }}');
+  script.setAttribute('data-repo-id', '{{ site.giscus.repository-id }}');
+  script.setAttribute('data-category', '{{ site.giscus.category }}');
+  script.setAttribute('data-category-id', '{{ site.giscus.category-id }}');
+  {% if page.giscus-term %}
+  script.setAttribute('data-mapping', 'specific');
+  script.setAttribute('data-term', '{{ page.giscus-term }}');
+  {% else %}
+  script.setAttribute('data-mapping', '{{ site.giscus.mapping }}');
+  {% endif %}
+  script.setAttribute('data-strict', '0');
+  script.setAttribute('data-reactions-enabled', '{{ site.giscus.reactions-enabled }}');
+  script.setAttribute('data-emit-metadata', '{{ site.giscus.emit-metadata }}');
+  script.setAttribute('data-input-position', 'top');
+  script.setAttribute('data-theme', giscusTheme());
+  script.setAttribute('data-lang', '{% if lang == 'zh' %}zh-CN{% else %}en{% endif %}');
+  script.setAttribute('data-loading', 'lazy');
+  script.setAttribute('crossorigin', 'anonymous');
+  script.async = true;
+  document.currentScript.parentElement.querySelector('.giscus').appendChild(script);
 
-<script src="https://{{ site.giscus.hostname }}/client.js"
-        data-repo="{{ site.giscus.repository }}"
-        data-repo-id="{{ site.giscus.repository-id }}"
-        data-category="{{ site.giscus.category }}"
-        data-category-id="{{ site.giscus.category-id }}"
-        data-mapping="{{ site.giscus.mapping }}"
-        data-reactions-enabled="{{ site.giscus.reactions-enabled }}"
-        data-emit-metadata="{{ site.giscus.emit-metadata }}"
-        data-theme="{{ site.giscus.theme }}"
-        crossorigin="anonymous"
-        async>
+  var observer = new MutationObserver(function () {
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (!frame) return;
+    frame.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: giscusTheme() } } },
+      'https://{{ site.giscus.hostname }}'
+    );
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
 </script>
-
 {% endif %}

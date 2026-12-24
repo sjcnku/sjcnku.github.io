@@ -2,6 +2,7 @@
 # Pages/posts opt in with `lang: zh` (+ `language: zh-CN`) in front matter.
 en:
   about_me: "About Me"
+  guestbook: "Guestbook"
   resources: "Resources"
   learn_markdown: "Learn markdown"
   search: "Search"
@@ -27,6 +28,7 @@ en:
   palette_hint: "↑↓ select · Enter open · Esc close"
 zh:
   about_me: "关于我"
+  guestbook: "留言墙"
   resources: "资源"
   learn_markdown: "学习 Markdown"
   search: "搜索"

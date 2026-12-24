@@ -47,7 +47,7 @@
           </li>
         {% else %}
           <li class="nav-item">
-            <a class="nav-link" href="{% if lang == 'zh' and link[1] == 'aboutme' %}{{ 'zh/aboutme' | relative_url }}{% else %}{{ link[1] | relative_url }}{% endif %}">{% if link[0] == "About Me" %}{{ t.about_me }}{% elsif link[0] == "Resources" %}{{ t.resources }}{% else %}{{ link[0] }}{% endif %}</a>
+            <a class="nav-link" href="{% if lang == 'zh' and link[1] == 'aboutme' %}{{ 'zh/aboutme' | relative_url }}{% elsif lang == 'zh' and link[1] == 'guestbook' %}{{ 'zh/guestbook' | relative_url }}{% else %}{{ link[1] | relative_url }}{% endif %}">{% if link[0] == "About Me" %}{{ t.about_me }}{% elsif link[0] == "Guestbook" %}{{ t.guestbook }}{% elsif link[0] == "Resources" %}{{ t.resources }}{% else %}{{ link[0] }}{% endif %}</a>
           </li>
         {%- endif -%}
       {%- endfor -%}
