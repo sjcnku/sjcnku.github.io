@@ -1144,3 +1144,57 @@ html[data-theme="light"] .related-subtitle { color: #52637a; }
 html[data-theme="dark"] .giscus-container {
   border-top-color: rgba(34, 211, 238, 0.22);
 }
+
+/* Share poster */
+.share-poster { margin-top: 1.6rem; }
+.share-poster-btn {
+  border: 1px solid rgba(14, 116, 144, 0.5);
+  background: transparent;
+  color: #155e75;
+  border-radius: 999px;
+  padding: 0.45rem 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.share-poster-btn:hover { background: rgba(34, 211, 238, 0.14); transform: translateY(-1px); }
+html[data-theme="dark"] .share-poster-btn { color: #a5f3fc; border-color: rgba(34, 211, 238, 0.55); }
+.share-poster-modal { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; }
+.share-poster-modal[hidden] { display: none; }
+.share-poster-backdrop { position: absolute; inset: 0; background: rgba(5, 7, 13, 0.66); backdrop-filter: blur(4px); }
+.share-poster-card {
+  position: relative;
+  max-height: 92vh;
+  overflow: auto;
+  background: #f4f7fb;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+html[data-theme="dark"] .share-poster-card { background: #0d1426; }
+.share-poster-img { width: min(360px, 82vw); border-radius: 14px; display: block; margin: 0 auto; }
+.share-poster-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; max-width: 420px; }
+.share-poster-actions button, .share-poster-actions a {
+  border: 1px solid rgba(14, 116, 144, 0.5);
+  background: transparent;
+  color: #155e75;
+  border-radius: 999px;
+  padding: 0.4rem 1.05rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+html[data-theme="dark"] .share-poster-actions button,
+html[data-theme="dark"] .share-poster-actions a { color: #a5f3fc; border-color: rgba(34, 211, 238, 0.55); }
+
+/* Typewriter subtitle */
+.typewriter-caret {
+  display: inline-block;
+  margin-left: 2px;
+  color: #0e7490;
+  animation: typewriter-blink 1s steps(1) infinite;
+}
+html[data-theme="dark"] .typewriter-caret { color: #67e8f9; }
+@keyframes typewriter-blink { 50% { opacity: 0; } }

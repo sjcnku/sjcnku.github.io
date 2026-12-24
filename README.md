@@ -18,6 +18,7 @@
 - **粒子与动效 / Particles & motion** — 日夜粒子背景、光标光晕、点击迸发、滚动进度条、3D 倾斜文章卡片；尊重 `prefers-reduced-motion`。
 - **阅读套装 / Reading tools** — 文章页悬浮目录、阅读进度环、字号调节、专注模式、代码复制、图片灯箱、读完撒花与「继续阅读」推荐。
 - **留言墙与评论 / Guestbook & comments** — 基于 giscus + GitHub Discussions：双语留言墙（`/zh/guestbook/`、`/guestbook/`，共用一面墙）与每篇文章的评论区、表情反应，主题跟随日夜切换。
+- **分享海报与打字机 / Share poster & typewriter** — 每篇文章可生成带二维码的分享海报（Canvas 绘制，日夜配色，支持系统分享/下载/X/微博/Telegram）；首页副标题打字机轮播。
 
 ## 结构 / Structure
 
@@ -28,7 +29,7 @@ _includes/             导航、终端、命令面板、阅读工具、giscus �
 _layouts/              页面与文章布局
 _posts/                文章（中英文各一份，中文版带 lang: zh）
 assets/css/            dark-tech.css — 日夜双主题与全部自定义样式
-assets/js/             theme-toggle.js / playground.js / reading.js
+assets/js/             theme-toggle.js / playground.js / reading.js / share-poster.js / typewriter.js
 index.html             中文首页（默认语言）
 en/, zh/               英文首页与中文镜像
 guestbook.md, zh/guestbook.md  双语留言墙

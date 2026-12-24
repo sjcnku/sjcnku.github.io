@@ -1,0 +1,30 @@
+{% assign lang = page.lang | default: 'en' %}
+<div class="share-poster" data-share-poster
+     data-lang="{{ lang }}"
+     data-title="{{ page.title | strip_html | xml_escape }}"
+     data-quote="{{ page.subtitle | default: page.excerpt | strip_html | strip_newlines | truncate: 90 | xml_escape }}"
+     data-date="{{ page.date | date: '%Y-%m-%d' }}"
+     data-tags="{{ page.tags | join: ',' | xml_escape }}"
+     data-excerpt="{{ page.excerpt | strip_html | strip_newlines | truncate: 140 | xml_escape }}"
+     data-url="{{ page.url | absolute_url }}">
+  <button type="button" class="share-poster-btn" data-share-open>
+    {% if lang == 'zh' %}生成分享海报{% else %}Share poster{% endif %}
+  </button>
+  <div class="share-poster-modal" data-share-modal hidden>
+    <div class="share-poster-backdrop" data-share-close></div>
+    <div class="share-poster-card" role="dialog" aria-modal="true"
+         aria-label="{% if lang == 'zh' %}分享海报{% else %}Share poster{% endif %}">
+      <img class="share-poster-img" data-share-img alt="">
+      <div class="share-poster-actions">
+        <button type="button" data-share-native>{% if lang == 'zh' %}分享到…{% else %}Share…{% endif %}</button>
+        <button type="button" data-share-download>{% if lang == 'zh' %}下载海报{% else %}Download{% endif %}</button>
+        <button type="button" data-share-copy>{% if lang == 'zh' %}复制链接{% else %}Copy link{% endif %}</button>
+        <a data-share-x target="_blank" rel="noopener">X</a>
+        <a data-share-weibo target="_blank" rel="noopener">{% if lang == 'zh' %}微博{% else %}Weibo{% endif %}</a>
+        <a data-share-telegram target="_blank" rel="noopener">Telegram</a>
+        <button type="button" data-share-close>{% if lang == 'zh' %}关闭{% else %}Close{% endif %}</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{{ '/assets/js/share-poster.js' | relative_url }}?v={{ site.assets-version }}" defer></script>
