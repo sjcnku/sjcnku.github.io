@@ -616,3 +616,13 @@ html{scrollbar-gutter:stable; overflow-y:scroll}
   .retro-content h2{font-size:21px}
   .page-heading .page-subheading,.post-heading .post-subheading{font-size:16px !important}
 }
+@media (max-width:900px){
+  .retro-polaroid .who{font-size:12px}
+  .retro-polaroid .online{display:none}
+  .retro-menu a{font-size:11px; padding:6px 2px; text-align:center}
+  .retro-menu .arrow{display:none}
+  .retro-cd{width:38px !important; height:38px !important; margin:6px auto 2px}
+  .retro-sound .song{font-size:11px}
+  .retro-sound .sub{display:none}
+  .retro-pill{font-size:11px; padding:3px 5px}
+}
