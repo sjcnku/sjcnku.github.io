@@ -119,7 +119,7 @@
         html+='<div class="retro-steam-sub retro-mono">'+(zh?'最近游玩':'recently played')+'</div>';
         d.games.slice(0,3).forEach(function(g){
           html+='<a class="retro-steam-game" href="https://store.steampowered.com/app/'+g.appid+'" target="_blank" rel="noopener">'
-            +'<img src="'+esc(g.capsule)+'" alt="" loading="lazy">'
+            +'<img src="'+esc(g.capsule)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+esc(g.icon||g.capsule)+'\';this.classList.add(\'is-icon\')">'
             +'<span><b>'+esc(g.name)+'</b><small>'+hrs(g.twoWeeks)+' / '+hrs(g.forever)+'</small></span></a>';
         });
       }
