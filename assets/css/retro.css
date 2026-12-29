@@ -486,3 +486,27 @@ body.retro-home .intro-header .page-heading h1{
   .navbar-custom .avatar-container{display:none}
   .navbar-custom .navbar-brand{max-width:58vw}
 }
+
+/* ---------- desktop alignment fixes ---------- */
+.navbar-custom .avatar-container{display:none !important}
+.retro-addressbar{max-width:1140px}
+body.retro-home .retro-main .intro-header,
+body.retro-home .retro-main .intro-header .container-md,
+body.retro-home .retro-main .intro-header .row,
+body.retro-home .retro-main .intro-header .row > div{
+  width:100% !important; max-width:100% !important; margin-left:0 !important; margin-right:0 !important;
+  padding-left:0 !important; padding-right:0 !important; flex:none !important;
+}
+@media (min-width:901px){
+  body{background-attachment:scroll}
+  main.container-md{max-width:1140px; margin-left:auto; margin-right:auto}
+  .intro-header .container-md{max-width:1140px}
+  .blog-post{max-width:820px; margin-left:auto; margin-right:auto}
+  .retro-recent-row{
+    display:grid; grid-template-columns:auto auto 1fr auto; align-items:baseline; column-gap:12px;
+  }
+  .retro-recent-title{font-size:17px}
+  .retro-card .body .retro-pill{color:var(--retro-deep) !important; font-weight:700}
+  .retro-construction{filter:saturate(.55)}
+  footer{max-width:1140px; margin-left:auto; margin-right:auto}
+}
