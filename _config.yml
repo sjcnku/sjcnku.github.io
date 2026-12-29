@@ -162,7 +162,7 @@ mobile-theme-col: "#BFE9D8"
 
 # Bump this whenever site-css/site-js files change, so returning visitors
 # do not keep a stale cached copy (appended as ?v=... in head/footer-scripts)
-assets-version: "2026-12-29-retro2"
+assets-version: "2026-12-29-retro3"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:

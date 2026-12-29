@@ -398,3 +398,20 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
   .reading-toolbar{left:2px !important; transform:scale(.85); transform-origin:left center}
   .blog-post, .giscus{padding-left:2.6rem}
 }
+
+/* recent updates list (homepage, no full articles) */
+.retro-recent-row{
+  display:flex; gap:11px; align-items:baseline; padding:11px 2px;
+  border-bottom:1px dashed rgba(20,83,45,.3); color:inherit; text-decoration:none;
+}
+.retro-recent-row:last-child{border-bottom:none}
+.retro-recent-row:hover .retro-recent-title{color:var(--retro-rose)}
+.retro-badge{
+  flex:none; font-size:11px; border:1px solid rgba(20,83,45,.55); border-radius:6px;
+  padding:1px 8px; font-weight:700; color:var(--retro-ink);
+}
+.retro-badge.b-pink{background:#f8c8dc}.retro-badge.b-blue{background:#a9c9e8}
+.retro-badge.b-cream{background:#fff3b8}.retro-badge.b-lav{background:#d9cff2}
+.retro-recent-date{flex:none; font-family:var(--retro-mono); font-size:11.5px; opacity:.65}
+.retro-recent-title{font-size:16.5px; font-weight:700}
+.retro-recent-go{margin-left:auto; opacity:.5}
