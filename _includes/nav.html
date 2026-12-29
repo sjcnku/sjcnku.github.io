@@ -9,6 +9,11 @@
 
   {% comment %} Day/night + language switches: kept outside the collapsible menu so they stay visible on mobile too. {% endcomment %}
   <div class="site-controls">
+    {% if site.post_search %}
+    <button type="button" class="site-control" id="nav-search-link" title="{{ t.search }}" aria-label="{{ t.search }}">
+      <span class="fa fa-search" aria-hidden="true"></span>
+    </button>
+    {% endif %}
     <button type="button" class="site-control command-open" id="command-open"
             aria-label="{{ t.command_palette }} (Ctrl/⌘+K)" title="{{ t.command_palette }} (Ctrl/⌘+K)">⌘K</button>
     <button type="button" class="site-control theme-toggle" id="theme-toggle" aria-pressed="false"
@@ -27,40 +32,6 @@
     {% endif %}
   </div>
 
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-  <div class="collapse navbar-collapse" id="main-navbar">
-    <ul class="navbar-nav ml-auto">
-      {%- for link in site.navbar-links -%}
-        {%- if link[1].first %}
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{% if link[0] == "About Me" %}{{ t.about_me }}{% elsif link[0] == "Resources" %}{{ t.resources }}{% else %}{{ link[0] }}{% endif %}</a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
-              {%- for childlink in link[1] -%}
-                {%- for linkparts in childlink %}
-                  <a class="dropdown-item" href="{{ linkparts[1] | relative_url }}">{% if linkparts[0] == "Learn markdown" %}{{ t.learn_markdown }}{% else %}{{ linkparts[0] }}{% endif %}</a>
-                {%- endfor -%}
-              {%- endfor %}
-            </div>
-          </li>
-        {% else %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% if lang == 'zh' and link[1] == 'aboutme' %}{{ 'zh/aboutme' | relative_url }}{% elsif lang == 'zh' and link[1] == 'guestbook' %}{{ 'zh/guestbook' | relative_url }}{% else %}{{ link[1] | relative_url }}{% endif %}">{% if link[0] == "About Me" %}{{ t.about_me }}{% elsif link[0] == "Guestbook" %}{{ t.guestbook }}{% elsif link[0] == "Resources" %}{{ t.resources }}{% else %}{{ link[0] }}{% endif %}</a>
-          </li>
-        {%- endif -%}
-      {%- endfor -%}
-      {% if site.post_search %}
-        <li class="nav-item">
-          <a class="nav-link" id="nav-search-link" href="#" title="{{ t.search }}">
-            <span id="nav-search-icon" class="fa fa-search"></span>
-            <span id="nav-search-text">{{ t.search }}</span>
-          </a>
-        </li>
-      {%- endif -%}
-    </ul>
-  </div>
 
   {% if site.navbar-extra %}
     {% for file in site.navbar-extra %}
