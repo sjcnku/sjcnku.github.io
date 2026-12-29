@@ -415,3 +415,36 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
 .retro-recent-date{flex:none; font-family:var(--retro-mono); font-size:11.5px; opacity:.65}
 .retro-recent-title{font-size:16.5px; font-weight:700}
 .retro-recent-go{margin-left:auto; opacity:.5}
+
+/* ---------- mobile: keep the narrow left rail like the reference ---------- */
+@media (max-width:900px){
+  .retro-layout{grid-template-columns:88px minmax(0,1fr); gap:10px}
+  .retro-side{gap:10px; min-width:0}
+  .retro-main{min-width:0}
+  .retro-polaroid{max-width:none; margin:0; padding:6px 6px 8px}
+  .retro-polaroid .who{font-size:13.5px; margin-top:6px; text-align:center}
+  .retro-polaroid .online{display:none}
+  .retro-polaroid .heart{right:-4px; bottom:22px; font-size:15px}
+  .retro-miniwin .bar{font-size:10.5px; padding:4px 7px}
+  .retro-menu{padding:5px}
+  .retro-menu li{padding:9px 2px; font-size:13px; text-align:center}
+  .retro-menu li a{flex-direction:column; gap:3px; justify-content:center}
+  .retro-menu li .arrow{display:none}
+  .retro-sound{padding:9px 5px}
+  .retro-cd{width:54px; height:54px; margin:0 auto 7px}
+  .retro-cd::after{inset:19px}
+  .retro-sound .song{font-size:13px}
+  .retro-sound .sub{display:none}
+  .retro-sound .retro-pill{display:block; width:100%; margin-top:6px; padding:5px 2px; font-size:12px}
+  .intro-header .page-heading,.intro-header .post-heading{padding:1.4rem .8rem 1.1rem}
+  .intro-header .page-heading h1{font-size:1.7rem}
+  .retro-addressbar{font-size:11.5px; gap:8px; padding:6px 10px}
+  .retro-addressbar .checker{display:none}
+  .retro-card .body{padding:12px}
+  .retro-recent-row{flex-wrap:wrap; gap:6px 9px; padding:10px 0}
+  .retro-recent-title{flex:1 1 100%; font-size:15.5px}
+  .retro-recent-go{display:none}
+  .retro-marquee{font-size:12px}
+  .retro-buttons88{gap:6px}
+  main.container-md{padding-left:12px; padding-right:12px}
+}
