@@ -109,10 +109,6 @@ html[data-theme="dark"] .retro-addressbar{background:#0e2417; color:#e8f3ec; bor
 .retro-addressbar .crumb{font-weight:700}
 .retro-addressbar .spacer{flex:1}
 .retro-addressbar .clock{font-family:var(--retro-mono); letter-spacing:.08em}
-.retro-addressbar .checker{
-  width:56px; height:14px; border:1px solid rgba(20,83,45,.55);
-  background:repeating-conic-gradient(#fff 0 25%, #14532d 0 50%) 0 0/12px 12px;
-}
 @media (max-width:1199px){ .retro-addressbar{margin:76px 10px 0} }
 
 /* ---------- header / hero ---------- */
@@ -426,8 +422,7 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
   .intro-header .page-heading,.intro-header .post-heading{padding:1.4rem .8rem 1.1rem}
   .intro-header .page-heading h1{font-size:1.7rem}
   .retro-addressbar{font-size:11.5px; gap:8px; padding:6px 10px}
-  .retro-addressbar .checker{display:none}
-  .retro-card .body{padding:12px}
+    .retro-card .body{padding:12px}
   .retro-recent-row{flex-wrap:wrap; gap:6px 9px; padding:10px 0}
   .retro-recent-title{flex:1 1 100%; font-size:15.5px}
   .retro-recent-go{display:none}
