@@ -158,15 +158,16 @@ footer-hover-col: "#A5F3FC"
 #page-img: "/assets/img/bgimage.png"
 
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-mobile-theme-col: "#F4F7FB"
+mobile-theme-col: "#BFE9D8"
 
 # Bump this whenever site-css/site-js files change, so returning visitors
 # do not keep a stale cached copy (appended as ?v=... in head/footer-scripts)
-assets-version: "2026-12-24-typewriter"
+assets-version: "2026-12-29-retro"
 
 # For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
 site-css:
   - "/assets/css/dark-tech.css"
+  - "/assets/css/retro.css"
 
 # If you have common JavaScript files that should be included in every page, list them here
 site-js:

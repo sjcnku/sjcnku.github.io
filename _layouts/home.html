@@ -3,6 +3,10 @@ layout: page
 ---
 
 {% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
+<div class="retro-layout">
+{% include retro-sidebar.html %}
+<div class="retro-main">
+{% include retro-home-top.html %}
 {{ content }}
 
 {% assign all_posts = paginator.posts | default: site.posts %}{% assign posts = all_posts | where: "lang", lang %}
@@ -121,3 +125,6 @@ layout: page
   {% endif %}
 </ul>
 {% endif %}
+{% include retro-home-bottom.html %}
+</div>
+</div>

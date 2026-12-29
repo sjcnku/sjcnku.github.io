@@ -603,11 +603,6 @@
           line(isZh ? '你好呀，欢迎来玩。输入 help 看看能做什么。'
                     : 'Hello there. Type help to see what I can do.');
           break;
-        case '风堇': case 'hyacine': case '堇宝':
-          line(isZh ? '风堇在的 🎀 这个小站的日夜、双语和星星，都是我们一起装上的。'
-                    : 'Hyacine here 🎀 The day/night, bilingual pages and stars on this site — we built them together.');
-          burst(window.innerWidth / 2, window.innerHeight / 3);
-          break;
         case 'sudo':
           line(isZh ? '权限不够——但好运管够。试试 fortune。'
                     : 'Permission denied — but luck is plentiful. Try fortune.');

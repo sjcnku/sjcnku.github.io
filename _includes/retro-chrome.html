@@ -1,0 +1,19 @@
+{% assign lang = page.lang | default: 'en' %}
+<div class="retro-addressbar" aria-hidden="true">
+  <span>◀</span>
+  <span class="crumb">微光 / {% if page.title %}{{ page.title | strip_html }}{% else %}AFTERGLOW{% endif %}</span>
+  <span class="spacer"></span>
+  <span class="checker"></span>
+  <span class="clock" id="retro-clock">--:--:--</span>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('retro-clock');
+  if(!el)return;
+  function tick(){
+    var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
+    el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>

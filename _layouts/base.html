@@ -24,10 +24,12 @@ common-js:
 <!-- Beautiful Jekyll 6.0.1 | Copyright Dean Attali 2023 -->
 {% include head.html %}
 
-<body>
+<body{% if page.url == "/" or page.url == "/en/" or page.url == "/zh/" %} class="retro-home"{% endif %}>
   {% include gtm_body.html %}
 
   {% include nav.html %}
+
+  {% include retro-chrome.html %}
 
   {{ content }}
 

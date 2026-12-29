@@ -1,0 +1,57 @@
+{% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
+<aside class="retro-side">
+  <div class="retro-polaroid" id="retro-polaroid" title="{% if lang == 'zh' %}点我{% else %}Click me{% endif %}">
+    <span class="tape"></span>
+    <img class="retro-logo" alt="{% if lang == 'zh' %}微光地平线{% else %}Afterglow horizon{% endif %}">
+    <div class="who">风铃雪飘</div>
+    <div class="online"><i></i><span class="retro-mono">online</span> · {% if lang == 'zh' %}微光站长{% else %}keeper of Afterglow{% endif %}</div>
+    <span class="heart">🩷</span>
+    <div class="retro-bubble" id="retro-bubble">{% if lang == 'zh' %}✦ 我是风铃雪飘，<br>在微光里慢慢写。{% else %}✦ I'm 风铃雪飘,<br>writing slowly in the afterglow.{% endif %}</div>
+  </div>
+
+  <div class="retro-miniwin">
+    <div class="bar retro-bar-mint"><span class="retro-mono">menu</span><span class="dots">− ×</span></div>
+    <ul class="retro-menu">
+      <li class="on"><a href="{% if lang == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">🏠 {% if lang == 'zh' %}首页{% else %}Home{% endif %}<span class="arrow">◂</span></a></li>
+      <li><a href="{% if lang == 'zh' %}{{ '/zh/tags' | relative_url }}{% else %}{{ '/tags' | relative_url }}{% endif %}">🏷️ {% if lang == 'zh' %}标签{% else %}Tags{% endif %}<span class="arrow">›</span></a></li>
+      <li><a href="{% if lang == 'zh' %}{{ '/zh/guestbook/' | relative_url }}{% else %}{{ '/guestbook/' | relative_url }}{% endif %}">💬 {{ t.guestbook }}<span class="arrow">›</span></a></li>
+      <li><a href="{% if lang == 'zh' %}{{ '/zh/aboutme' | relative_url }}{% else %}{{ '/aboutme' | relative_url }}{% endif %}">🌙 {{ t.about_me }}<span class="arrow">›</span></a></li>
+    </ul>
+  </div>
+
+  <div class="retro-miniwin">
+    <div class="bar retro-bar-pink"><span class="retro-mono">sound</span><span class="dots">− ×</span></div>
+    <div class="retro-sound">
+      <div class="retro-cd" id="retro-cd"></div>
+      <div class="song">{% if lang == 'zh' %}余晖{% else %}Afterglow{% endif %}</div>
+      <div class="sub">afterglow radio · 0:48</div>
+      <button class="retro-pill" type="button" id="retro-play">▶ {% if lang == 'zh' %}播放{% else %}Play{% endif %}</button>
+      <button class="retro-pill" type="button" id="retro-dice">🎲 {% if lang == 'zh' %}随机翻一页{% else %}Random page{% endif %}</button>
+    </div>
+  </div>
+</aside>
+<script>
+(function(){
+  var bubble=document.getElementById('retro-bubble'),timer=null;
+  var polaroid=document.getElementById('retro-polaroid');
+  if(polaroid){polaroid.addEventListener('click',function(){
+    bubble.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){bubble.classList.remove('show')},3200);
+  });}
+  var playing=false,playBtn=document.getElementById('retro-play');
+  if(playBtn){playBtn.addEventListener('click',function(){
+    playing=!playing;
+    document.getElementById('retro-cd').classList.toggle('spin',playing);
+    playBtn.textContent=playing?'⏸ {% if lang == "zh" %}暂停{% else %}Pause{% endif %}':'▶ {% if lang == "zh" %}播放{% else %}Play{% endif %}';
+  });}
+  var dice=document.getElementById('retro-dice');
+  if(dice){dice.addEventListener('click',function(){
+    var pages=[
+      {% for p in site.posts %}{% if p.lang == lang %}'{{ p.url | relative_url }}',{% endif %}{% endfor %}
+      '{% if lang == "zh" %}{{ "/zh/guestbook/" | relative_url }}{% else %}{{ "/guestbook/" | relative_url }}{% endif %}'
+    ];
+    window.location.href=pages[Math.floor(Math.random()*pages.length)];
+  });}
+})();
+</script>
