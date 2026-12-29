@@ -62,6 +62,7 @@
   /* window controls: − collapse / × hide to bottom dock, reset on reload */
   var wins={menu:document.getElementById('retro-menuwin'),sound:document.getElementById('retro-soundwin')};
   var dock=document.getElementById('retro-dock');
+  document.body.appendChild(dock); /* escape transformed sidebar so fixed centers on viewport */
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var state={};
   function save(){}
