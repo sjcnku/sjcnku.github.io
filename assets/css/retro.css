@@ -448,3 +448,7 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
   .retro-buttons88{gap:6px}
   main.container-md{padding-left:12px; padding-right:12px}
 }
+@media (max-width:900px){
+  .intro-header .page-heading h1{font-size:1.45rem; word-break:keep-all}
+  .navbar-custom .navbar-brand{max-width:46vw}
+}
