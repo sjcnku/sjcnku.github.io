@@ -510,3 +510,38 @@ body.retro-home .retro-main .intro-header .row > div{
   .retro-construction{filter:saturate(.55)}
   footer{max-width:1140px; margin-left:auto; margin-right:auto}
 }
+
+/* ---------- one centered window, like the reference ---------- */
+.retro-window{
+  max-width:1140px; margin:26px auto 34px; background:var(--retro-paper);
+  border:2px solid var(--retro-deep); border-radius:8px; overflow:hidden;
+  box-shadow:10px 10px 0 rgba(11,61,34,.32);
+}
+html[data-theme="dark"] .retro-window{background:#12291c; border-color:#2fae6b}
+.retro-window .navbar-custom{position:relative !important; top:auto !important}
+.retro-window .retro-addressbar{margin:0 !important; max-width:none; border:none; border-bottom:1.5px solid rgba(20,83,45,.45); border-radius:0}
+.retro-window main.container-md,.retro-window main.container-fluid{
+  border:none; box-shadow:none; border-radius:0; margin-bottom:0; max-width:none;
+}
+.retro-window .intro-header .page-heading,.retro-window .intro-header .post-heading{
+  box-shadow:5px 5px 0 rgba(11,61,34,.22);
+}
+.retro-window footer{max-width:none; margin:0}
+@media (max-width:900px){
+  .retro-window{margin:10px 8px 22px; box-shadow:6px 6px 0 rgba(11,61,34,.32)}
+}
+/* gentle motion, reference-style */
+@keyframes retro-fade-up{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.retro-main > *, .retro-side > *{animation:retro-fade-up .55s ease both}
+.retro-main > *:nth-child(2){animation-delay:.06s}
+.retro-main > *:nth-child(3){animation-delay:.12s}
+.retro-main > *:nth-child(4){animation-delay:.18s}
+.retro-card,.retro-miniwin{transition:transform .18s ease, box-shadow .18s ease}
+.retro-card:hover{transform:translate(-1px,-2px); box-shadow:6px 6px 0 rgba(20,83,45,.28)}
+.retro-polaroid{transition:transform .25s ease}
+.retro-polaroid:hover{transform:rotate(0deg) scale(1.02)}
+.retro-menu li{transition:background .15s ease, transform .15s ease}
+.retro-menu li:hover{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){
+  .retro-main > *, .retro-side > *{animation:none}
+}

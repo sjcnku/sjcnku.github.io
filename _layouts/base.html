@@ -27,6 +27,7 @@ common-js:
 <body{% if page.url == "/" or page.url == "/en/" or page.url == "/zh/" %} class="retro-home"{% endif %}>
   {% include gtm_body.html %}
 
+  <div class="retro-window">
   {% include nav.html %}
 
   {% include retro-chrome.html %}
@@ -34,6 +35,7 @@ common-js:
   {{ content }}
 
   {% include footer.html %}
+  </div>
 
   {% include footer-scripts.html %}
 
