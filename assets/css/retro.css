@@ -396,7 +396,6 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
 .giscus, .giscus-frame{max-width:100% !important}
 @media (max-width:767px){
   .reading-toolbar{left:2px !important; transform:scale(.85); transform-origin:left center}
-  .blog-post, .giscus{padding-left:2.6rem}
 }
 
 /* recent updates list (homepage, no full articles) */
