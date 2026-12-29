@@ -12,11 +12,11 @@
   <div class="retro-miniwin">
     <div class="bar retro-bar-mint"><span class="retro-mono">menu</span><span class="dots">− ×</span></div>
     <ul class="retro-menu">
-      <li{% if page.url == "/" or page.url == "/en/" or page.url == "/zh/" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">🏠 {% if lang == 'zh' %}首页{% else %}Home{% endif %}<span class="arrow">◂</span></a></li>
-      <li{% if page.url contains "/articles/" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/articles/' | relative_url }}{% endif %}">📖 {% if lang == 'zh' %}文章{% else %}Articles{% endif %}<span class="arrow">›</span></a></li>
-      <li{% if page.url contains "tags" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/tags' | relative_url }}{% else %}{{ '/tags' | relative_url }}{% endif %}">🏷️ {% if lang == 'zh' %}标签{% else %}Tags{% endif %}<span class="arrow">›</span></a></li>
-      <li{% if page.url contains "guestbook" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/guestbook/' | relative_url }}{% else %}{{ '/guestbook/' | relative_url }}{% endif %}">💬 {{ t.guestbook }}<span class="arrow">›</span></a></li>
-      <li{% if page.url contains "aboutme" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/aboutme' | relative_url }}{% else %}{{ '/aboutme' | relative_url }}{% endif %}">🌙 {{ t.about_me }}<span class="arrow">›</span></a></li>
+      <li{% if page.url == "/" or page.url == "/en/" or page.url == "/zh/" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}"><span class="retro-menu-icon">🏠</span>{% if lang == 'zh' %}首页{% else %}Home{% endif %}<span class="arrow">◂</span></a></li>
+      <li{% if page.url contains "/articles/" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/articles/' | relative_url }}{% endif %}"><span class="retro-menu-icon">📖</span>{% if lang == 'zh' %}文章{% else %}Articles{% endif %}<span class="arrow">›</span></a></li>
+      <li{% if page.url contains "tags" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/tags' | relative_url }}{% else %}{{ '/tags' | relative_url }}{% endif %}"><span class="retro-menu-icon">🏷️</span>{% if lang == 'zh' %}标签{% else %}Tags{% endif %}<span class="arrow">›</span></a></li>
+      <li{% if page.url contains "guestbook" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/guestbook/' | relative_url }}{% else %}{{ '/guestbook/' | relative_url }}{% endif %}"><span class="retro-menu-icon">💬</span>{{ t.guestbook }}<span class="arrow">›</span></a></li>
+      <li{% if page.url contains "aboutme" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/aboutme' | relative_url }}{% else %}{{ '/aboutme' | relative_url }}{% endif %}"><span class="retro-menu-icon">🌙</span>{{ t.about_me }}<span class="arrow">›</span></a></li>
     </ul>
   </div>
 
