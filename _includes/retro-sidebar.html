@@ -115,6 +115,14 @@
       var html='<a class="retro-steam-head" href="'+esc(d.profile)+'" target="_blank" rel="noopener">'
         +(d.avatar?'<img src="'+esc(d.avatar)+'" alt="">':'')
         +'<span><b>'+esc(d.name)+'</b><small>'+status+'</small></span></a>';
+      if(d.stats&&(d.stats.level!=null||d.stats.gameCount!=null)){
+        var st=d.stats;
+        html+='<div class="retro-steam-stats">'
+          +'<div><span class="retro-steam-level">'+(st.level==null?'–':st.level)+'</span><small>'+(zh?'等级':'level')+'</small></div>'
+          +'<div><b>'+(st.gameCount==null?'–':st.gameCount)+'</b><small>'+(zh?'游戏':'games')+'</small></div>'
+          +'<div><b>'+(st.totalHours==null?'–':st.totalHours+'<i>h</i>')+'</b><small>'+(zh?'总时长':'played')+'</small></div>'
+          +'</div>';
+      }
       if(d.games&&d.games.length){
         html+='<div class="retro-steam-sub retro-mono">'+(zh?'最近游玩':'recently played')+'</div>';
         d.games.slice(0,3).forEach(function(g){

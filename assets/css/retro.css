@@ -720,6 +720,13 @@ body.reading-focus .blog-post{max-width:760px; margin:0 auto; line-height:2}
 .retro-steam-game b{display:block; font-size:12.5px; line-height:1.3; font-weight:600}
 .retro-steam-game small{display:block; font-size:11px; color:var(--retro-muted)}
 .retro-dock-steam{background:#2a475e; color:#c7d5e0}
+.retro-steam-stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:9px}
+.retro-steam-stats>div{background:var(--retro-paper,#fffdf4); border:1.5px solid var(--retro-line,#b9d8c2); border-radius:7px; padding:5px 2px 4px; text-align:center}
+.retro-steam-stats b{display:flex; align-items:baseline; justify-content:center; font-size:14px; line-height:1.5; white-space:nowrap}
+.retro-steam-stats b i{font-style:normal; font-size:10px; margin-left:1px}
+.retro-steam-stats small{display:block; font-size:10px; color:var(--retro-muted); line-height:1.3}
+.retro-steam-level{display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px; border:2px solid #c02942; border-radius:50%; font-size:11px; font-weight:700; line-height:1}
+html[data-theme="dark"] .retro-steam-stats>div{background:#1d3d28; border-color:#2fae6b}
 @media(max-width:700px){
   .retro-steam{padding:7px 5px}
   .retro-steam-head{flex-direction:column; text-align:center; gap:4px}
@@ -731,6 +738,11 @@ body.reading-focus .blog-post{max-width:760px; margin:0 auto; line-height:2}
   .retro-steam-game img{width:52px; height:20px}
   .retro-steam-game b{font-size:10.5px}
   .retro-steam-game small{font-size:9.5px}
+  .retro-steam-stats{gap:3px; margin-top:7px}
+  .retro-steam-stats>div{padding:4px 0 3px; border-radius:6px}
+  .retro-steam-stats b{font-size:11.5px}
+  .retro-steam-stats small{font-size:9px}
+  .retro-steam-level{width:18px; height:18px; font-size:9.5px}
 }
 @media(min-width:901px){
   .retro-steam-head b{font-size:16px}
@@ -738,5 +750,8 @@ body.reading-focus .blog-post{max-width:760px; margin:0 auto; line-height:2}
   .retro-steam-game b{font-size:14px}
   .retro-steam-game small{font-size:12px}
   .retro-steam-game img{width:74px; height:28px}
+  .retro-steam-stats b{font-size:16px}
+  .retro-steam-stats small{font-size:11px}
+  .retro-steam-level{width:24px; height:24px; font-size:12px}
 }
 .retro-steam-game img.is-icon{width:28px; height:28px; border-radius:5px}
