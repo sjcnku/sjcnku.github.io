@@ -662,3 +662,30 @@ html{scrollbar-gutter:stable; overflow-y:scroll}
 .retro-dock-menu{background:#cfe8f7}
 .retro-dock-sound{background:#fbd9e6}
 .retro-dockbtn:hover{filter:brightness(1.05)}
+
+/* desktop: larger type & elements (mobile density unchanged) */
+@media (min-width:901px){
+  .retro-addressbar{font-size:14px; padding:9px 16px}
+  .retro-polaroid .who{font-size:21px}
+  .retro-polaroid .online{font-size:13px}
+  .retro-bubble{font-size:14.5px}
+  .retro-miniwin .bar{font-size:12px; padding:7px 12px}
+  .retro-menu li{font-size:16.5px; padding:10px 12px}
+  .retro-menu li .arrow{font-size:13.5px}
+  .retro-sound .song{font-size:17px}
+  .retro-sound .sub{font-size:12.5px}
+  .retro-pill{font-size:14.5px; padding:7px 14px}
+  .retro-welcome{font-size:17.5px; padding:14px 18px}
+  .retro-counter i{font-size:17px; padding:2px 7px}
+  .retro-marquee{font-size:14.5px; padding:8px 0}
+  .retro-card .head b{font-size:21px}
+  .retro-card .head .retro-mono{font-size:11.5px}
+  .retro-card .body{font-size:17px; padding:14px 18px 17px}
+  .retro-recent-title{font-size:18.5px}
+  .retro-recent-date{font-size:13px}
+  .retro-video-title{font-size:15.5px}
+  .blog-post{font-size:1.18rem}
+  .post-preview .post-meta,.post-heading .post-meta{font-size:.92rem}
+  .retro-window footer .copyright{font-size:15px}
+  .retro-dockbtn{font-size:14.5px; padding:9px 16px}
+}
