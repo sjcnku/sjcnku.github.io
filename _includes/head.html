@@ -13,10 +13,12 @@
   {% endcapture %}
 
   {% capture title %}
-    {%- if site.title and site.title-on-all-pages and (site.title != pagetitle) -%}
-      {{ pagetitle }} | {{ site.title }}
+    {%- if page.url == "/" or page.url == "/zh/" or page.url == "/en/" -%}
+      {{ site.title }}
+    {%- elsif page.lang == "zh" -%}
+      {{ pagetitle }} · 微光
     {%- else -%}
-      {{ pagetitle }}
+      {{ pagetitle }} · Afterglow
     {%- endif -%}
   {% endcapture %}
 
