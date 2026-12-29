@@ -379,3 +379,22 @@ body.retro-home main.container-md{max-width:1140px}
 body.retro-home main .row > div{flex:0 0 100%; max-width:100%}
 body.retro-home .intro-header .container-md{max-width:1140px}
 body.retro-home .intro-header .row > div{flex:0 0 100%; max-width:100%}
+
+/* ---------- live-check fixes 2026-12-29 ---------- */
+.navbar-custom{top:0}
+.navbar-custom .navbar-brand{
+  position:relative; z-index:3;
+  text-shadow:1px 1px 0 rgba(11,61,34,.9);
+  max-width:62vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+@media (max-width:991px){
+  .navbar-custom .avatar-container{width:46px !important; margin-top:2px}
+  .navbar-custom .avatar-container .avatar-img{width:46px !important; height:46px !important}
+  .navbar-custom .navbar-brand{font-size:1rem}
+}
+main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing:border-box}
+.giscus, .giscus-frame{max-width:100% !important}
+@media (max-width:767px){
+  .reading-toolbar{left:2px !important; transform:scale(.85); transform-origin:left center}
+  .blog-post, .giscus{padding-left:2.6rem}
+}
