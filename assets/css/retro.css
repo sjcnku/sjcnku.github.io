@@ -407,7 +407,7 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
 .retro-recent-row:last-child{border-bottom:none}
 .retro-recent-row:hover .retro-recent-title{color:var(--retro-rose)}
 .retro-badge{
-  flex:none; font-size:11px; border:1px solid rgba(20,83,45,.55); border-radius:6px;
+  flex:none; justify-self:start; font-size:11px; border:1px solid rgba(20,83,45,.55); border-radius:6px;
   padding:1px 8px; font-weight:700; color:var(--retro-ink);
 }
 .retro-badge.b-pink{background:#f8c8dc}.retro-badge.b-blue{background:#a9c9e8}

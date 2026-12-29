@@ -21,7 +21,7 @@ layout: base
     </a>
     {% endfor %}
     <a class="retro-recent-row" href="{% if lang == 'zh' %}{{ '/zh/guestbook/' | relative_url }}{% else %}{{ '/guestbook/' | relative_url }}{% endif %}">
-      <span class="retro-badge b-cream">{% if lang == 'zh' %}留言{% else %}guestbook{% endif %}</span>
+      <span class="retro-tags"><span class="retro-badge b-cream">{% if lang == 'zh' %}留言{% else %}guestbook{% endif %}</span></span>
       <span class="retro-recent-date">2026-12-24</span>
       <span class="retro-recent-title">{% if lang == 'zh' %}留言墙开通{% else %}Guestbook is open{% endif %}</span>
       <span class="retro-recent-go">↗</span>
