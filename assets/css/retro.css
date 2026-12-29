@@ -742,8 +742,8 @@ html[data-theme="dark"] .retro-steam-stats>div{background:#1d3d28; border-color:
 }
 
 /* hsr card on homepage */
-.retro-hsr-chars{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:16px}
-.retro-hsr-char{position:relative; text-align:center; background:var(--retro-paper,#fffdf4); border:1.5px solid #b9d8c2; border-radius:9px; padding:10px 6px 9px}
+.retro-hsr-chars{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:16px}
+.retro-hsr-char{min-width:0; position:relative; text-align:center; background:var(--retro-paper,#fffdf4); border:1.5px solid #b9d8c2; border-radius:9px; padding:10px 6px 9px}
 .retro-hsr-char img{width:64px; height:64px; border-radius:50%; object-fit:cover; background:#e8f3ec}
 .retro-hsr-char b{display:block; font-size:15px; margin-top:6px; line-height:1.3}
 .retro-hsr-char small{display:block; font-size:11.5px; color:var(--retro-muted); line-height:1.45}
@@ -752,7 +752,10 @@ html[data-theme="dark"] .retro-steam-stats>div{background:#1d3d28; border-color:
 .retro-hsr-rank6{background:linear-gradient(135deg,#f6d365,#e8a33d); color:#5c3a00; border-color:#d99a2b}
 html[data-theme="dark"] .retro-hsr-char{background:#1d3d28; border-color:#2fae6b}
 @media(max-width:700px){
-  .retro-hsr-chars{grid-template-columns:repeat(3,1fr); gap:8px}
+  .retro-hsr-chars{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .retro-hsrcard .head .retro-mono{display:none}
+  .retro-hsrcard .retro-steam-stats>div{padding:6px 2px 5px}
+  .retro-hsrcard .retro-steam-stats small{font-size:10px}
   .retro-hsr-char img{width:54px; height:54px}
   .retro-hsr-char b{font-size:14px}
   .retro-hsr-char small{font-size:10.5px}
