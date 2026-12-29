@@ -31,8 +31,8 @@
     </div>
   </div>
   <div class="retro-dock" id="retro-dock" hidden>
-    <button class="retro-dockbtn" type="button" data-restore="menu" hidden>▸ <span class="retro-mono">menu</span></button>
-    <button class="retro-dockbtn" type="button" data-restore="sound" hidden>▸ <span class="retro-mono">sound</span></button>
+    <button class="retro-dockbtn retro-dock-menu" type="button" data-restore="menu" hidden aria-label="{% if lang == 'zh' %}恢复 MENU{% else %}Restore MENU{% endif %}">☰ <span class="retro-mono">MENU</span></button>
+    <button class="retro-dockbtn retro-dock-sound" type="button" data-restore="sound" hidden aria-label="{% if lang == 'zh' %}恢复 SOUND{% else %}Restore SOUND{% endif %}">♫ <span class="retro-mono">SOUND</span></button>
   </div>
 </aside>
 <script>
@@ -59,13 +59,12 @@
     window.location.href=pages[Math.floor(Math.random()*pages.length)];
   });}
 
-  /* window controls: − collapse / × hide to dock, state remembered */
+  /* window controls: − collapse / × hide to bottom dock, reset on reload */
   var wins={menu:document.getElementById('retro-menuwin'),sound:document.getElementById('retro-soundwin')};
   var dock=document.getElementById('retro-dock');
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var state={};
-  try{state=JSON.parse(localStorage.getItem('afterglow-winstate')||'{}')}catch(e){}
-  function save(){try{localStorage.setItem('afterglow-winstate',JSON.stringify(state))}catch(e){}}
+  function save(){}
   function apply(name,animate){
     var win=wins[name],st=state[name]||'open';
     var minBtn=win.querySelector('[data-act="min"]');
