@@ -708,50 +708,35 @@ body.reading-focus .blog-post{max-width:760px; margin:0 auto; line-height:2}
 
 /* steam mini window */
 .retro-bar-steam{background:linear-gradient(90deg,#2a475e,#1b2838); color:#c7d5e0}
-.retro-steam{padding:10px}
-.retro-steam-loading{font-size:11px; color:var(--retro-muted); text-align:center; padding:8px 0}
-.retro-steam-head{display:flex; gap:8px; align-items:center; text-decoration:none; color:inherit}
-.retro-steam-head img{width:40px; height:40px; border-radius:6px; border:2px solid #2a475e}
-.retro-steam-head b{display:block; font-size:14px; line-height:1.25}
-.retro-steam-head small{display:block; font-size:11.5px; color:var(--retro-muted); line-height:1.35}
-.retro-steam-sub{font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--retro-muted); margin:10px 0 6px}
-.retro-steam-game{display:flex; gap:8px; align-items:center; text-decoration:none; color:inherit; padding:4px 0}
-.retro-steam-game img{width:62px; height:23px; object-fit:cover; border-radius:3px; flex:none}
-.retro-steam-game b{display:block; font-size:12.5px; line-height:1.3; font-weight:600}
-.retro-steam-game small{display:block; font-size:11px; color:var(--retro-muted)}
-.retro-dock-steam{background:#2a475e; color:#c7d5e0}
-.retro-steam-stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-top:9px}
-.retro-steam-stats>div{background:var(--retro-paper,#fffdf4); border:1.5px solid var(--retro-line,#b9d8c2); border-radius:7px; padding:5px 2px 4px; text-align:center}
-.retro-steam-stats b{display:flex; align-items:baseline; justify-content:center; font-size:14px; line-height:1.5; white-space:nowrap}
-.retro-steam-stats b i{font-style:normal; font-size:10px; margin-left:1px}
-.retro-steam-stats small{display:block; font-size:10px; color:var(--retro-muted); line-height:1.3}
-.retro-steam-level{display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px; border:2px solid #c02942; border-radius:50%; font-size:11px; font-weight:700; line-height:1}
+/* steam card on homepage */
+.retro-steam-loading{font-size:12px; color:var(--retro-muted); text-align:center; padding:10px 0}
+.retro-steam-top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.retro-steam-head{display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit; min-width:0}
+.retro-steam-head img{width:52px; height:52px; border-radius:8px; border:2px solid #2a475e; flex:none}
+.retro-steam-head b{display:block; font-size:18px; line-height:1.25}
+.retro-steam-head small{display:block; font-size:13px; color:var(--retro-muted); line-height:1.4}
+.retro-steam-stats{display:grid; grid-template-columns:repeat(3,minmax(72px,1fr)); gap:8px}
+.retro-steam-stats>div{background:var(--retro-paper,#fffdf4); border:1.5px solid #b9d8c2; border-radius:8px; padding:7px 10px 6px; text-align:center}
+.retro-steam-stats b{display:flex; align-items:baseline; justify-content:center; font-size:18px; line-height:1.5; white-space:nowrap}
+.retro-steam-stats b i{font-style:normal; font-size:11px; margin-left:1px}
+.retro-steam-stats small{display:block; font-size:11px; color:var(--retro-muted); line-height:1.3}
+.retro-steam-level{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border:2px solid #c02942; border-radius:50%; font-size:13px; font-weight:700; line-height:1}
 html[data-theme="dark"] .retro-steam-stats>div{background:#1d3d28; border-color:#2fae6b}
+.retro-steam-sub{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--retro-muted); margin:16px 0 8px}
+.retro-steam-games{display:grid; grid-template-columns:1fr 1fr; gap:6px 22px}
+.retro-steam-game{display:flex; gap:11px; align-items:center; text-decoration:none; color:inherit; padding:5px 0; min-width:0}
+.retro-steam-game img{width:92px; height:34px; object-fit:cover; border-radius:4px; flex:none}
+.retro-steam-game b{display:block; font-size:14.5px; line-height:1.3; font-weight:600}
+.retro-steam-game small{display:block; font-size:12px; color:var(--retro-muted)}
+.retro-steam-game img.is-icon{width:34px; height:34px; border-radius:6px}
 @media(max-width:700px){
-  .retro-steam{padding:7px 5px}
-  .retro-steam-head{flex-direction:column; text-align:center; gap:4px}
-  .retro-steam-head img{width:34px; height:34px}
-  .retro-steam-head b{font-size:11px}
-  .retro-steam-head small{font-size:10px}
-  .retro-steam-sub{display:none}
-  .retro-steam-game{flex-direction:column; text-align:center; gap:3px}
-  .retro-steam-game img{width:52px; height:20px}
-  .retro-steam-game b{font-size:10.5px}
-  .retro-steam-game small{font-size:9.5px}
-  .retro-steam-stats{gap:3px; margin-top:7px}
-  .retro-steam-stats>div{padding:4px 0 3px; border-radius:6px}
-  .retro-steam-stats b{font-size:11.5px}
-  .retro-steam-stats small{font-size:9px}
-  .retro-steam-level{width:18px; height:18px; font-size:9.5px}
-}
-@media(min-width:901px){
+  .retro-steam-top{gap:12px}
+  .retro-steam-head img{width:46px; height:46px}
   .retro-steam-head b{font-size:16px}
-  .retro-steam-head small{font-size:13px}
-  .retro-steam-game b{font-size:14px}
-  .retro-steam-game small{font-size:12px}
-  .retro-steam-game img{width:74px; height:28px}
+  .retro-steam-head small{font-size:12px}
+  .retro-steam-stats{grid-template-columns:repeat(3,1fr); width:100%}
   .retro-steam-stats b{font-size:16px}
-  .retro-steam-stats small{font-size:11px}
-  .retro-steam-level{width:24px; height:24px; font-size:12px}
+  .retro-steam-games{grid-template-columns:1fr}
+  .retro-steam-game img{width:84px; height:32px}
+  .retro-steam-game img.is-icon{width:32px; height:32px}
 }
-.retro-steam-game img.is-icon{width:28px; height:28px; border-radius:5px}

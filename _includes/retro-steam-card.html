@@ -1,0 +1,44 @@
+<section class="retro-card retro-steamcard">
+  <div class="head"><b>{% if lang == 'zh' %}游戏库{% else %}Game library{% endif %}</b><span class="retro-mono">steam</span></div>
+  <div class="body">
+    <div class="retro-steam" id="retro-steam">
+      <div class="retro-steam-loading retro-mono">loading…</div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var steamBox=document.getElementById('retro-steam');
+  if(!steamBox||!window.fetch)return;
+  fetch('https://afterglow-api.jachinshan.workers.dev/steam').then(function(r){return r.json()}).then(function(d){
+    if(!d||d.error)throw new Error('no data');
+    var zh={% if lang == 'zh' %}true{% else %}false{% endif %};
+    var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    var hrs=function(m){return m>=60?(m/60).toFixed(1)+'h':m+'min'};
+    var status=d.playing?('🎮 '+(zh?'正在玩 ':'Playing ')+esc(d.playing)):((d.state>0?'🟢 ':'⚫ ')+esc(d.stateText));
+    var html='<div class="retro-steam-top">'
+      +'<a class="retro-steam-head" href="'+esc(d.profile)+'" target="_blank" rel="noopener">'
+      +(d.avatar?'<img src="'+esc(d.avatar)+'" alt="">':'')
+      +'<span><b>'+esc(d.name)+'</b><small>'+status+'</small></span></a>';
+    if(d.stats&&(d.stats.level!=null||d.stats.gameCount!=null)){
+      var st=d.stats;
+      html+='<div class="retro-steam-stats">'
+        +'<div><span class="retro-steam-level">'+(st.level==null?'–':st.level)+'</span><small>'+(zh?'等级':'level')+'</small></div>'
+        +'<div><b>'+(st.gameCount==null?'–':st.gameCount)+'</b><small>'+(zh?'游戏':'games')+'</small></div>'
+        +'<div><b>'+(st.totalHours==null?'–':st.totalHours+'<i>h</i>')+'</b><small>'+(zh?'总时长':'played')+'</small></div>'
+        +'</div>';
+    }
+    html+='</div>';
+    if(d.games&&d.games.length){
+      html+='<div class="retro-steam-sub retro-mono">'+(zh?'最近游玩':'recently played')+'</div><div class="retro-steam-games">';
+      d.games.slice(0,5).forEach(function(g){
+        html+='<a class="retro-steam-game" href="https://store.steampowered.com/app/'+g.appid+'" target="_blank" rel="noopener">'
+          +'<img src="'+esc(g.capsule)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\''+esc(g.icon||g.capsule)+'\';this.classList.add(\'is-icon\')">'
+          +'<span><b>'+esc(g.name)+'</b><small>'+(zh?'近两周 ':'2 wks ')+hrs(g.twoWeeks)+' · '+(zh?'总计 ':'total ')+hrs(g.forever)+'</small></span></a>';
+      });
+      html+='</div>';
+    }
+    steamBox.innerHTML=html;
+  }).catch(function(){steamBox.innerHTML='<div class="retro-steam-loading retro-mono">steam offline</div>'});
+})();
+</script>
