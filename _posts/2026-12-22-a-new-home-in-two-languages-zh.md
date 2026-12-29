@@ -7,7 +7,7 @@ subtitle: 网站换了新装，也多了一种语言
 permalink: /zh/2026-12-22-a-new-home-in-two-languages/
 tags: [site, notes]
 comments: true
-author: Jachin Shan
+author: Jachin
 ---
 
 欢迎来到这里。这个小小的网络角落刚刚完成了一次更新：换上了更深色、更有科技感的外观，也终于有了简体中文版，和英文版并肩而立。导航栏里的「中文 / EN」随时可以切换。

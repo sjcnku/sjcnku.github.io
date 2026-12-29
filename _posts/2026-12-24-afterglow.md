@@ -5,7 +5,7 @@ title: Afterglow
 subtitle: On Christmas Eve, this little site got a name
 tags: [site, notes]
 comments: true
-author: Jachin Shan
+author: Jachin
 ---
 
 It's Christmas Eve, and this little site has a new name: 微光 · AFTERGLOW.

@@ -4,7 +4,7 @@ lang: en
 title: About me
 ---
 
-My name is Jachin Shan. I have the following qualities:
+My name is Jachin. I have the following qualities:
 
 - I'm extremely loyal to my family
 - I'm good at study

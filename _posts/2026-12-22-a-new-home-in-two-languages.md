@@ -5,7 +5,7 @@ title: A new home, in two languages
 subtitle: The site got a refresh — and a second language
 tags: [site, notes]
 comments: true
-author: Jachin Shan
+author: Jachin
 ---
 
 Welcome in. This little corner of the internet just got a refresh: a darker, more techy look, and — finally — a Simplified Chinese version alongside the English one. You can switch between them any time with the 中文 / EN link in the navigation bar.

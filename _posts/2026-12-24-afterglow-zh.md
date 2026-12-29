@@ -7,7 +7,7 @@ subtitle: 平安夜，给这个小站换了个名字
 permalink: /zh/2026-12-24-afterglow/
 tags: [site, notes]
 comments: true
-author: Jachin Shan
+author: Jachin
 ---
 
 今天是平安夜，我给这个小站换了个名字：微光 · AFTERGLOW。

@@ -5,7 +5,7 @@ language: zh-CN
 title: 关于我
 ---
 
-我叫 Jachin Shan。我有以下特点：
+我叫 Jachin。我有以下特点：
 
 - 对家人非常忠诚
 - 擅长学习
