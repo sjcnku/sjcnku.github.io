@@ -30,9 +30,16 @@
       <button class="retro-pill" type="button" id="retro-dice">🎲 {% if lang == 'zh' %}随机翻一页{% else %}Random page{% endif %}</button>
     </div>
   </div>
+  <div class="retro-miniwin" id="retro-steamwin">
+    <div class="bar retro-bar-steam"><span class="retro-mono">steam</span><span class="dots"><button class="retro-winbtn" type="button" data-win="steam" data-act="min" aria-label="{% if lang == 'zh' %}收起 STEAM{% else %}Collapse STEAM{% endif %}">−</button><button class="retro-winbtn" type="button" data-win="steam" data-act="close" aria-label="{% if lang == 'zh' %}关闭 STEAM{% else %}Close STEAM{% endif %}">×</button></span></div>
+    <div class="retro-steam" id="retro-steam">
+      <div class="retro-steam-loading retro-mono">loading…</div>
+    </div>
+  </div>
   <div class="retro-dock" id="retro-dock" hidden>
     <button class="retro-dockbtn retro-dock-menu" type="button" data-restore="menu" hidden aria-label="{% if lang == 'zh' %}恢复 MENU{% else %}Restore MENU{% endif %}">☰ <span class="retro-mono">MENU</span></button>
     <button class="retro-dockbtn retro-dock-sound" type="button" data-restore="sound" hidden aria-label="{% if lang == 'zh' %}恢复 SOUND{% else %}Restore SOUND{% endif %}">♫ <span class="retro-mono">SOUND</span></button>
+    <button class="retro-dockbtn retro-dock-steam" type="button" data-restore="steam" hidden aria-label="{% if lang == 'zh' %}恢复 STEAM{% else %}Restore STEAM{% endif %}">🎮 <span class="retro-mono">STEAM</span></button>
   </div>
 </aside>
 <script>
@@ -60,7 +67,7 @@
   });}
 
   /* window controls: − collapse / × hide to bottom dock, reset on reload */
-  var wins={menu:document.getElementById('retro-menuwin'),sound:document.getElementById('retro-soundwin')};
+  var wins={menu:document.getElementById('retro-menuwin'),sound:document.getElementById('retro-soundwin'),steam:document.getElementById('retro-steamwin')};
   var dock=document.getElementById('retro-dock');
   document.body.appendChild(dock); /* escape transformed sidebar so fixed centers on viewport */
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -96,5 +103,28 @@
       if(!calm)wins[name].animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],260);
     });
   });
+  /* steam status via afterglow-api worker */
+  var steamBox=document.getElementById('retro-steam');
+  if(steamBox&&window.fetch){
+    fetch('https://afterglow-api.jachinshan.workers.dev/steam').then(function(r){return r.json()}).then(function(d){
+      if(!d||d.error)throw new Error('no data');
+      var zh={% if lang == 'zh' %}true{% else %}false{% endif %};
+      var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+      var hrs=function(m){return m>=60?(m/60).toFixed(1)+'h':m+'min'};
+      var status=d.playing?('🎮 '+(zh?'正在玩 ':'Playing ')+esc(d.playing)):((d.state>0?'🟢 ':'⚫ ')+esc(d.stateText));
+      var html='<a class="retro-steam-head" href="'+esc(d.profile)+'" target="_blank" rel="noopener">'
+        +(d.avatar?'<img src="'+esc(d.avatar)+'" alt="">':'')
+        +'<span><b>'+esc(d.name)+'</b><small>'+status+'</small></span></a>';
+      if(d.games&&d.games.length){
+        html+='<div class="retro-steam-sub retro-mono">'+(zh?'最近游玩':'recently played')+'</div>';
+        d.games.slice(0,3).forEach(function(g){
+          html+='<a class="retro-steam-game" href="https://store.steampowered.com/app/'+g.appid+'" target="_blank" rel="noopener">'
+            +'<img src="'+esc(g.capsule)+'" alt="" loading="lazy">'
+            +'<span><b>'+esc(g.name)+'</b><small>'+hrs(g.twoWeeks)+' / '+hrs(g.forever)+'</small></span></a>';
+        });
+      }
+      steamBox.innerHTML=html;
+    }).catch(function(){steamBox.innerHTML='<div class="retro-steam-loading retro-mono">steam offline</div>'});
+  }
 })();
 </script>
