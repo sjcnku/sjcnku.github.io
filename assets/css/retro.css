@@ -578,3 +578,9 @@ html{scrollbar-gutter:stable; overflow-y:scroll}
 .retro-window{width:min(1140px, calc(100vw - 32px)); box-sizing:border-box}
 .retro-shell,.retro-content,.retro-main{width:100%; box-sizing:border-box}
 .retro-content > *{max-width:100%}
+@media (min-width:901px){
+  .retro-window{width:1140px; max-width:1140px}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .retro-window{width:1140px}
+}
