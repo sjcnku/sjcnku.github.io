@@ -648,3 +648,7 @@ html{scrollbar-gutter:stable; overflow-y:scroll}
   .retro-menu a{display:flex; flex-direction:column; align-items:center; gap:2px}
   .retro-menu-icon{font-size:18px; line-height:1.2}
 }
+@media (max-width:700px){
+  .retro-content .giscus,.retro-content .giscus-container{padding-left:0 !important; margin-left:0 !important}
+  .retro-content .giscus-frame{width:100% !important}
+}
