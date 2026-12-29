@@ -548,3 +548,20 @@ html[data-theme="dark"] .retro-window{background:#12291c; border-color:#2fae6b}
 .retro-window > nav.navbar-custom{position:relative !important; width:100% !important; left:auto !important; right:auto !important}
 .retro-main .offset-xl-2,.retro-main .offset-lg-1{margin-left:0 !important; flex:0 0 100% !important; max-width:100% !important}
 .retro-window .avatar-container{display:none !important}
+
+/* ---------- persistent left rail, same width on every page ---------- */
+.retro-shell{
+  display:grid; grid-template-columns:196px minmax(0,1fr); gap:20px;
+  align-items:start; padding:20px;
+}
+.retro-content{min-width:0}
+.retro-content main.container-md,.retro-content main.container-fluid{
+  padding:0; margin:0; max-width:none;
+}
+.retro-content .intro-header .container-md{max-width:none; padding:0}
+.retro-content .intro-header .row{margin:0}
+.retro-content .intro-header .row > div{padding:0; flex:0 0 100%; max-width:100%; margin-left:0}
+.retro-content .row > div{flex:0 0 100%; max-width:100%; margin-left:0}
+@media (max-width:900px){
+  .retro-shell{grid-template-columns:88px minmax(0,1fr); gap:10px; padding:12px 10px}
+}
