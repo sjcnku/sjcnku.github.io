@@ -470,3 +470,19 @@ body.retro-home .intro-header .page-heading h1{
 @media (max-width:900px){
   body.retro-home .intro-header .page-heading .page-subheading{font-size:1.02rem; line-height:1.65}
 }
+
+/* kill leftover gradient-text/shadow from the old theme */
+.navbar-custom .navbar-brand{
+  background:none !important; -webkit-background-clip:initial !important;
+  -webkit-text-fill-color:#ffffff !important; color:#ffffff !important;
+}
+body.retro-home .intro-header .page-heading h1{
+  background:none !important; -webkit-background-clip:initial !important;
+  -webkit-text-fill-color:var(--retro-deep) !important; color:var(--retro-deep) !important;
+  text-shadow:1.5px 1.5px 0 rgba(255,253,242,.9) !important;
+}
+@media (max-width:900px){
+  body.retro-home .intro-header .page-heading h1{font-size:1.28rem; letter-spacing:.02em}
+  .navbar-custom .avatar-container{display:none}
+  .navbar-custom .navbar-brand{max-width:58vw}
+}
