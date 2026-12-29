@@ -238,11 +238,6 @@ html[data-theme="dark"] .retro-menu li.on{background:#1e4a30}
   background:repeating-conic-gradient(#14532d 0 25%, #fff 0 50%) 0 0/12px 12px;
   clip-path:polygon(100% 0,100% 100%,0 100%);
 }
-.retro-counter{display:inline-flex; gap:3px; vertical-align:middle; margin:0 6px}
-.retro-counter i{
-  font-style:normal; font-family:var(--retro-mono); font-weight:900; font-size:15px;
-  background:#0b3d22; color:#7dffb0; border:1.5px inset #14532d; border-radius:3px; padding:1px 6px;
-}
 .retro-marquee{
   overflow:hidden; white-space:nowrap; border:1.5px solid var(--retro-deep); border-radius:4px;
   background:#0b3d22; color:#b8ffd4; padding:6px 0;
@@ -667,8 +662,7 @@ html[data-theme="dark"] .blog-post{color:#e8f3ec}
   .retro-sound .sub{font-size:13px}
   .retro-pill{font-size:15px; padding:6px 13px}
   .retro-welcome{font-size:18px; padding:13px 17px}
-  .retro-counter i{font-size:18px; padding:2px 7px}
-  .retro-marquee{font-size:15px; padding:7px 0}
+    .retro-marquee{font-size:15px; padding:7px 0}
   .retro-card .head b{font-size:22px}
   .retro-card .head .retro-mono{font-size:11px}
   .retro-card .body{font-size:17.5px; padding:13px 17px 16px}

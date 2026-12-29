@@ -1,22 +1,5 @@
 {% assign lang = page.lang | default: 'en' %}
 <div class="retro-welcome">
-  {% if lang == 'zh' %}✦ 欢迎光临Jachin的小站！代码、想法与日常的碎片，在这里慢慢收集成光。你是第{% else %}✦ Welcome to Jachin's homepage! Code, ideas, and fragments of everyday life — gathered slowly. You are visitor No.{% endif %}<span class="retro-counter" id="retro-counter"><i>0</i><i>0</i><i>0</i><i>0</i><i>1</i></span>{% if lang == 'zh' %}位访客{% endif %}
+  {% if lang == 'zh' %}✦ 欢迎光临 Jachin 的小站！{% else %}✦ Welcome to Jachin's homepage!{% endif %}
 </div>
 <div class="retro-marquee" aria-hidden="true"><span>✦ WELCOME TO AFTERGLOW ✦ {% if lang == 'zh' %}在微光里，慢慢写{% else %}Writing in the afterglow{% endif %} ✦ EST. 2026-12-22 ✦</span></div>
-<script>
-(function(){
-  var key='afterglow-visits',n=1;
-  try{
-    n=parseInt(localStorage.getItem(key)||'0',10);
-    if(!sessionStorage.getItem(key+'-counted')){
-      n+=1;
-      localStorage.setItem(key,String(n));
-      sessionStorage.setItem(key+'-counted','1');
-    }
-    if(n<1)n=1;
-  }catch(e){}
-  var digits=String(n).padStart(5,'0').slice(-5).split('');
-  var cells=document.querySelectorAll('#retro-counter i');
-  cells.forEach(function(cell,i){cell.textContent=digits[i]});
-})();
-</script>
