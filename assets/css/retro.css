@@ -701,3 +701,13 @@ body.reading-focus .retro-window{background:transparent; border:none; box-shadow
 body.reading-focus .retro-shell{grid-template-columns:minmax(0,1fr); padding:28px 20px}
 body.reading-focus main.container-md,body.reading-focus main.container-fluid{background:transparent; border:none; box-shadow:none}
 body.reading-focus .blog-post{max-width:760px; margin:0 auto; line-height:2}
+
+/* desktop: reading toolbar on the right edge, vertically centered */
+@media (min-width:901px){
+  .reading-toolbar{left:auto; right:22px; bottom:auto; top:50%; transform:translateY(-50%); gap:.6rem}
+  .reading-toolbar button{width:54px; height:54px; font-size:.92rem; border:1.5px solid var(--retro-deep); background:var(--retro-paper2); color:var(--retro-deep); box-shadow:3px 3px 0 rgba(20,83,45,.3)}
+  .reading-toolbar button:hover,.reading-toolbar button:focus{background:#dcf2e4; color:var(--retro-deep)}
+  .reading-toolbar button[aria-pressed="true"]{background:var(--retro-pink); border-color:var(--retro-rose); color:#7a1038}
+  html[data-theme="dark"] .reading-toolbar button{background:#16301f; color:#9fe3c6; border-color:#2fae6b}
+  .reading-toc{left:auto; right:88px; bottom:auto; top:50%; transform:translateY(-50%)}
+}
