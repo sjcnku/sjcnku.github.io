@@ -130,8 +130,9 @@
   function setFocus(on) {
     document.body.classList.toggle('reading-focus', on);
     if (focusButton) focusButton.setAttribute('aria-pressed', on ? 'true' : 'false');
-    showToast(on ? (isZh ? '专注模式：只留正文，Esc 退出'
-                         : 'Focus mode: just the words. Esc to exit')
+    var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    showToast(on ? (isZh ? (touch ? '专注模式：只留正文，再点一次按钮退出' : '专注模式：只留正文，Esc 退出')
+                         : (touch ? 'Focus mode: just the words. Tap the button again to exit' : 'Focus mode: just the words. Esc to exit'))
                  : (isZh ? '退出专注模式' : 'Focus mode off'), 2400);
   }
   tools.querySelector('.reading-toolbar').addEventListener('click', function (ev) {
