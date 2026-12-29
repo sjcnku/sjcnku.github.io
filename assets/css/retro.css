@@ -651,3 +651,12 @@ html{scrollbar-gutter:stable; overflow-y:scroll}
   .retro-content .giscus,.retro-content .giscus-container{padding-left:0 !important; margin-left:0 !important}
   .retro-content .giscus-frame{width:100% !important}
 }
+
+/* window controls */
+.retro-winbtn{background:none;border:0;padding:0 2px;margin:0;font:inherit;color:inherit;cursor:pointer;line-height:1}
+.retro-winbtn:hover{opacity:.55}
+.retro-miniwin.minimized>:not(.bar){display:none}
+.retro-dock{display:flex;flex-direction:column;gap:6px}
+.retro-dock[hidden]{display:none}
+.retro-dockbtn{font:inherit;font-size:12px;text-align:left;cursor:pointer;padding:6px 10px;border:1.5px dashed currentColor;border-radius:8px;background:rgba(127,127,127,.12);color:inherit}
+.retro-dockbtn:hover{background:rgba(127,127,127,.28)}

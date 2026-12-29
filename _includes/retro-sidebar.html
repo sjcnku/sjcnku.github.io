@@ -9,8 +9,8 @@
     <div class="retro-bubble" id="retro-bubble">{% if lang == 'zh' %}✦ 我是Jachin，<br>在微光里慢慢写。{% else %}✦ I'm Jachin,<br>writing slowly in the afterglow.{% endif %}</div>
   </div>
 
-  <div class="retro-miniwin">
-    <div class="bar retro-bar-mint"><span class="retro-mono">menu</span><span class="dots">− ×</span></div>
+  <div class="retro-miniwin" id="retro-menuwin">
+    <div class="bar retro-bar-mint"><span class="retro-mono">menu</span><span class="dots"><button class="retro-winbtn" type="button" data-win="menu" data-act="min" aria-label="{% if lang == 'zh' %}收起 MENU{% else %}Collapse MENU{% endif %}">−</button><button class="retro-winbtn" type="button" data-win="menu" data-act="close" aria-label="{% if lang == 'zh' %}关闭 MENU{% else %}Close MENU{% endif %}">×</button></span></div>
     <ul class="retro-menu">
       <li{% if page.url == "/" or page.url == "/en/" or page.url == "/zh/" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}"><span class="retro-menu-icon">🏠</span>{% if lang == 'zh' %}首页{% else %}Home{% endif %}<span class="arrow">◂</span></a></li>
       <li{% if page.url contains "/articles/" %} class="on"{% endif %}><a href="{% if lang == 'zh' %}{{ '/zh/articles/' | relative_url }}{% else %}{{ '/articles/' | relative_url }}{% endif %}"><span class="retro-menu-icon">📖</span>{% if lang == 'zh' %}文章{% else %}Articles{% endif %}<span class="arrow">›</span></a></li>
@@ -20,8 +20,8 @@
     </ul>
   </div>
 
-  <div class="retro-miniwin">
-    <div class="bar retro-bar-pink"><span class="retro-mono">sound</span><span class="dots">− ×</span></div>
+  <div class="retro-miniwin" id="retro-soundwin">
+    <div class="bar retro-bar-pink"><span class="retro-mono">sound</span><span class="dots"><button class="retro-winbtn" type="button" data-win="sound" data-act="min" aria-label="{% if lang == 'zh' %}收起 SOUND{% else %}Collapse SOUND{% endif %}">−</button><button class="retro-winbtn" type="button" data-win="sound" data-act="close" aria-label="{% if lang == 'zh' %}关闭 SOUND{% else %}Close SOUND{% endif %}">×</button></span></div>
     <div class="retro-sound">
       <div class="retro-cd" id="retro-cd"></div>
       <div class="song">{% if lang == 'zh' %}余晖{% else %}Afterglow{% endif %}</div>
@@ -29,6 +29,10 @@
       <button class="retro-pill" type="button" id="retro-play">▶ {% if lang == 'zh' %}播放{% else %}Play{% endif %}</button>
       <button class="retro-pill" type="button" id="retro-dice">🎲 {% if lang == 'zh' %}随机翻一页{% else %}Random page{% endif %}</button>
     </div>
+  </div>
+  <div class="retro-dock" id="retro-dock" hidden>
+    <button class="retro-dockbtn" type="button" data-restore="menu" hidden>▸ <span class="retro-mono">menu</span></button>
+    <button class="retro-dockbtn" type="button" data-restore="sound" hidden>▸ <span class="retro-mono">sound</span></button>
   </div>
 </aside>
 <script>
@@ -54,5 +58,43 @@
     ];
     window.location.href=pages[Math.floor(Math.random()*pages.length)];
   });}
+
+  /* window controls: − collapse / × hide to dock, state remembered */
+  var wins={menu:document.getElementById('retro-menuwin'),sound:document.getElementById('retro-soundwin')};
+  var dock=document.getElementById('retro-dock');
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var state={};
+  try{state=JSON.parse(localStorage.getItem('afterglow-winstate')||'{}')}catch(e){}
+  function save(){try{localStorage.setItem('afterglow-winstate',JSON.stringify(state))}catch(e){}}
+  function apply(name,animate){
+    var win=wins[name],st=state[name]||'open';
+    var minBtn=win.querySelector('[data-act="min"]');
+    var restore=dock.querySelector('[data-restore="'+name+'"]');
+    var before=animate&&!calm?win.offsetHeight:null;
+    win.hidden=(st==='hidden');
+    win.classList.toggle('minimized',st==='min');
+    minBtn.textContent=(st==='min')?'＋':'−';
+    restore.hidden=(st!=='hidden');
+    dock.hidden=!dock.querySelector('button:not([hidden])');
+    if(before!==null&&!win.hidden){
+      win.animate([{height:before+'px',overflow:'hidden'},{height:win.offsetHeight+'px',overflow:'hidden'}],{duration:210,easing:'ease-out'});
+    }
+  }
+  Object.keys(wins).forEach(function(name){apply(name,false)});
+  document.querySelectorAll('.retro-winbtn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.dataset.win;
+      if(btn.dataset.act==='min'){state[name]=(state[name]==='min')?'open':'min';}
+      else{state[name]='hidden';}
+      save();apply(name,true);
+    });
+  });
+  dock.querySelectorAll('[data-restore]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.dataset.restore;
+      state[name]='open';save();apply(name,false);
+      if(!calm)wins[name].animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],260);
+    });
+  });
 })();
 </script>
