@@ -4,7 +4,6 @@
 <section class="retro-card">
   <div class="head"><b>{{ t.guestbook }}</b><span class="retro-mono">guestbook</span><span class="retro-blink">NEW!</span></div>
   <div class="body">
-    <p style="margin:0 0 10px">{% if lang == 'zh' %}欢迎来到微光。路过的话，在墙上留一句——打个招呼、写点想法。{% else %}Welcome to Afterglow. Passing by? Leave a note on the wall — say hello, share a thought.{% endif %}</p>
     <a class="retro-pill" href="{% if lang == 'zh' %}{{ '/zh/guestbook/' | relative_url }}{% else %}{{ '/guestbook/' | relative_url }}{% endif %}">✎ {% if lang == 'zh' %}去留言{% else %}Sign the guestbook{% endif %}</a>
   </div>
 </section>

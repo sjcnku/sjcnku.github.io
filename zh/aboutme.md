@@ -3,7 +3,6 @@ layout: page
 lang: zh
 language: zh-CN
 title: 关于我
-subtitle: 自我介绍
 ---
 
 我叫 Jachin Shan。我有以下特点：

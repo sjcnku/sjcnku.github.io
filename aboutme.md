@@ -2,7 +2,6 @@
 layout: page
 lang: en
 title: About me
-subtitle: Introduce myself
 ---
 
 My name is Jachin Shan. I have the following qualities:
