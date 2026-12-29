@@ -572,3 +572,9 @@ html[data-theme="dark"] .retro-window{background:#12291c; border-color:#2fae6b}
 @media (min-width:901px){
   .retro-recent-row{grid-template-columns:150px 92px 1fr auto}
 }
+
+/* stop width/position jumping between pages */
+html{scrollbar-gutter:stable; overflow-y:scroll}
+.retro-window{width:min(1140px, calc(100vw - 32px)); box-sizing:border-box}
+.retro-shell,.retro-content,.retro-main{width:100%; box-sizing:border-box}
+.retro-content > *{max-width:100%}
