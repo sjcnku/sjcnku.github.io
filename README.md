@@ -16,6 +16,7 @@
 - **命令面板 / Command palette** — `Ctrl/⌘+K` 搜索文章或执行命令（切换主题/语言/特效、随机文章……）。
 - **粒子与动效 / Particles & motion** — 日夜粒子背景、光标光晕、点击迸发、滚动进度条；尊重 `prefers-reduced-motion`。
 - **阅读套装 / Reading tools** — 文章页悬浮目录、阅读进度环、字号调节、专注模式、代码复制、图片灯箱、读完撒花与「继续阅读」推荐。
+- **星穹铁道卡 / Star Rail card** — 首页显示开拓者信息、角色/光锥/成就数与展柜角色（Mihomo 公开接口经 Cloudflare Worker 中转缓存，无需登录）。
 - **Steam 游戏库卡 / Steam library card** — 首页实时显示 Steam 在线状态、等级、库存与总时长、最近游玩（官方接口经 Cloudflare Worker 中转，key 不进前端）。
 - **留言墙与评论 / Guestbook & comments** — 基于 giscus + GitHub Discussions：双语留言墙（`/zh/guestbook/`、`/guestbook/`，共用一面墙）与每篇文章的评论区、表情反应，主题跟随日夜切换。
 - **分享海报与打字机 / Share poster & typewriter** — 每篇文章可生成带二维码的分享海报（Canvas 绘制，日夜配色，支持系统分享/下载/X/微博/Telegram）；首页副标题打字机轮播。

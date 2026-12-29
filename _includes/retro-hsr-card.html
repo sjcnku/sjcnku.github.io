@@ -1,0 +1,46 @@
+<section class="retro-card retro-hsrcard">
+  <div class="head"><b>{% if lang == 'zh' %}星穹铁道{% else %}Honkai: Star Rail{% endif %}</b><span class="retro-mono">honkai: star rail</span></div>
+  <div class="body">
+    <div class="retro-hsr" id="retro-hsr">
+      <div class="retro-steam-loading retro-mono">loading…</div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var box=document.getElementById('retro-hsr');
+  if(!box||!window.fetch)return;
+  fetch('https://afterglow-api.jachinshan.workers.dev/hsr').then(function(r){return r.json()}).then(function(d){
+    if(!d||d.error)throw new Error('no data');
+    var zh={% if lang == 'zh' %}true{% else %}false{% endif %};
+    var esc=function(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    var html='<div class="retro-steam-top">'
+      +'<div class="retro-steam-head">'
+      +(d.avatar?'<img src="'+esc(d.avatar)+'" alt="">':'')
+      +'<span><b>'+esc(d.nickname)+'</b><small>'+(zh?'开拓等级 ':'Trailblaze Lv. ')+d.level+(d.signature?' · '+esc(d.signature):'')+'</small>'
+      +'<small class="retro-mono">UID '+esc(d.uid)+(d.friendCount!=null?' · '+(zh?'好友 ':'friends ')+d.friendCount:'')+'</small></span></div>';
+    if(d.stats){
+      html+='<div class="retro-steam-stats">'
+        +'<div><b>'+d.stats.characters+'</b><small>'+(zh?'角色':'characters')+'</small></div>'
+        +'<div><b>'+d.stats.lightCones+'</b><small>'+(zh?'光锥':'light cones')+'</small></div>'
+        +'<div><b>'+d.stats.achievements+'</b><small>'+(zh?'成就':'achievements')+'</small></div>'
+        +'</div>';
+    }
+    html+='</div>';
+    if(d.characters&&d.characters.length){
+      html+='<div class="retro-hsr-chars">';
+      d.characters.forEach(function(c){
+        html+='<div class="retro-hsr-char">'
+          +(c.icon?'<img src="'+esc(c.icon)+'" alt="" loading="lazy">':'')
+          +(c.rank>=6?'<span class="retro-hsr-rank6">'+(zh?'6魂':'E6')+'</span>':'<span class="retro-hsr-rank">'+(zh?c.rank+'魂':'E'+c.rank)+'</span>')
+          +'<b>'+esc(c.name)+'</b>'
+          +'<small>'+esc(c.element)+' · '+esc(c.path)+' · Lv.'+c.level+'</small>'
+          +(c.lightCone?'<small class="retro-hsr-cone">'+esc(c.lightCone)+'</small>':'')
+          +'</div>';
+      });
+      html+='</div>';
+    }
+    box.innerHTML=html;
+  }).catch(function(){box.innerHTML='<div class="retro-steam-loading retro-mono">star rail offline</div>'});
+})();
+</script>
