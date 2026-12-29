@@ -20,7 +20,7 @@
   --retro-cream:#fff3b8;
   --retro-rose:#d6336c;
   --retro-serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-  --retro-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --retro-body:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
   --retro-mono:ui-monospace,"Courier New",monospace;
 }
 
