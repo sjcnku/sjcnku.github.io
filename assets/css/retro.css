@@ -459,3 +459,14 @@ body.retro-home .retro-main .intro-header .container-md{padding:0; max-width:non
 body.retro-home .retro-main .intro-header .row{margin:0}
 body.retro-home .retro-main .intro-header .row > div{padding:0}
 body.retro-home .retro-main .page-heading{border-top:2px solid var(--retro-deep); border-radius:6px; margin-bottom:0}
+
+/* readability: soften heading shadows */
+body.retro-home .intro-header .page-heading h1{
+  text-shadow:1.5px 1.5px 0 rgba(255,253,242,.85);
+}
+.intro-header .page-heading .page-subheading,
+.intro-header .post-heading .post-subheading{text-shadow:none}
+.navbar-custom .navbar-brand{text-shadow:none; color:#ffffff !important}
+@media (max-width:900px){
+  body.retro-home .intro-header .page-heading .page-subheading{font-size:1.02rem; line-height:1.65}
+}
