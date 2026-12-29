@@ -569,3 +569,6 @@ html[data-theme="dark"] .retro-window{background:#12291c; border-color:#2fae6b}
 .retro-content main,.retro-content .intro-header,.retro-content .page-heading,
 .retro-content .post-heading,.retro-content .retro-card{width:100% !important; max-width:100% !important}
 .retro-content .container-md,.retro-content .container-fluid{width:100% !important; max-width:100% !important}
+@media (min-width:901px){
+  .retro-recent-row{grid-template-columns:150px 92px 1fr auto}
+}
