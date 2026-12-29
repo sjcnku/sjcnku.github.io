@@ -452,3 +452,10 @@ main.container-md, main.container-fluid{max-width:calc(100vw - 20px); box-sizing
   .intro-header .page-heading h1{font-size:1.45rem; word-break:keep-all}
   .navbar-custom .navbar-brand{max-width:46vw}
 }
+
+/* hero lives in the right column on the homepage */
+body.retro-home .retro-main .intro-header{margin:0 0 18px}
+body.retro-home .retro-main .intro-header .container-md{padding:0; max-width:none}
+body.retro-home .retro-main .intro-header .row{margin:0}
+body.retro-home .retro-main .intro-header .row > div{padding:0}
+body.retro-home .retro-main .page-heading{border-top:2px solid var(--retro-deep); border-radius:6px; margin-bottom:0}

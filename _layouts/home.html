@@ -1,11 +1,13 @@
 ---
-layout: page
+layout: base
 ---
 
 {% assign lang = page.lang | default: 'en' %}{% assign t = site.data.i18n[lang] %}
+<main class="container-md">
 <div class="retro-layout">
 {% include retro-sidebar.html %}
 <div class="retro-main">
+{% include header.html type="page" %}
 {% include retro-home-top.html %}
 {{ content }}
 
@@ -33,3 +35,4 @@ layout: page
 {% include retro-home-bottom.html %}
 </div>
 </div>
+</main>
